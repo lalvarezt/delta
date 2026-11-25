@@ -8935,5 +8935,64 @@
     "cargo test --no-default-features --locked",
     "OSC1717=V1 script -q -e -c 'just unit-test' /dev/null"
   ],
-  "archive": ".git/performance/delta-upstream-2026-11-25.tar.gz"
+  "archive": ".git/performance/delta-upstream-2026-11-25.tar.gz",
+  "pushAttempt": {
+    "command": "GIT_TERMINAL_PROMPT=0 git push origin experiments",
+    "exit": 1,
+    "prePushHook": "cargo audit",
+    "refreshedAudits": [
+      {
+        "state": "baseline",
+        "database": {
+          "advisory-count": 1568,
+          "last-commit": null,
+          "last-updated": null
+        },
+        "vulnerabilities": [
+          {
+            "id": "RUSTSEC-2026-0544",
+            "package": "libz-sys",
+            "version": "1.1.32",
+            "patched": [
+              ">=1.1.33"
+            ]
+          },
+          {
+            "id": "RUSTSEC-2026-0592",
+            "package": "url",
+            "version": "2.5.8",
+            "patched": [
+              ">=2.5.9"
+            ]
+          }
+        ]
+      },
+      {
+        "state": "candidate",
+        "database": {
+          "advisory-count": 1568,
+          "last-commit": null,
+          "last-updated": null
+        },
+        "vulnerabilities": [
+          {
+            "id": "RUSTSEC-2026-0544",
+            "package": "libz-sys",
+            "version": "1.1.32",
+            "patched": [
+              ">=1.1.33"
+            ]
+          },
+          {
+            "id": "RUSTSEC-2026-0592",
+            "package": "url",
+            "version": "2.5.8",
+            "patched": [
+              ">=2.5.9"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

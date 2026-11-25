@@ -38,9 +38,11 @@ The deprecated-option and isolated pager-history shell tests pass. The
 raw-history test omits the same 21 binary-file notices on both binaries. Its
 failure body is byte-identical after the timestamp headers.
 
-The merge has the same audit findings as the starting fork. Cargo audit
-reports `RUSTSEC-2026-0544` in `libz-sys 1.1.32`, two `git2 0.20.4`
-soundness advisories, and five unmaintained package warnings.
+The pre-push hook refreshed RustSec and rejected the push. With the refreshed
+database, the starting fork and merge report the same two vulnerabilities.
+`libz-sys 1.1.32` needs 1.1.33 or later, and `url 2.5.8` needs 2.5.9 or
+later. The audit also reports two `git2 0.20.4` soundness advisories and five
+unmaintained package warnings. [libz-sys advisory](https://rustsec.org/advisories/RUSTSEC-2026-0544.html) and [url advisory](https://rustsec.org/advisories/RUSTSEC-2026-0592.html)
 
 ## Performance
 
