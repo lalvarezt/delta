@@ -216,12 +216,6 @@ impl StateMachine<'_> {
                 } else {
                     &self.plus_file
                 };
-                // A binary file's path was decorated in place for display
-                // (`handle_diff_header_misc_line`); the record carries the
-                // real path.
-                let file = file
-                    .strip_suffix(super::diff_header_misc::BINARY_FILE_SUFFIX)
-                    .unwrap_or(file);
                 if file.is_empty() {
                     String::new()
                 } else {
@@ -264,6 +258,7 @@ impl StateMachine<'_> {
         let line = get_file_change_description_from_file_paths(
             &self.minus_file,
             &self.plus_file,
+            self.binary_file,
             comparing,
             &self.minus_file_event,
             &self.plus_file_event,
@@ -498,6 +493,7 @@ fn _parse_file_path(path: &str, git_diff_name: bool) -> String {
 pub fn get_file_change_description_from_file_paths(
     minus_file: &str,
     plus_file: &str,
+    binary_file: bool,
     comparing: bool,
     minus_file_event: &FileEvent,
     plus_file_event: &FileEvent,
@@ -535,7 +531,7 @@ pub fn get_file_change_description_from_file_paths(
                 _ => formatted_file,
             }
         };
-        match (minus_file, plus_file, minus_file_event, plus_file_event) {
+        let description = match (minus_file, plus_file, minus_file_event, plus_file_event) {
             (minus_file, plus_file, _, _) if minus_file == plus_file => format!(
                 "{}{}",
                 format_label(&config.file_modified_label),
@@ -563,6 +559,11 @@ pub fn get_file_change_description_from_file_paths(
                 config.right_arrow,
                 format_file(plus_file)
             ),
+        };
+        if binary_file {
+            format!("{description} (binary file)")
+        } else {
+            description
         }
     }
 }
@@ -1163,6 +1164,27 @@ Submodule sub/mod a32f27c..2d9f921 (rewind):
     }
 
     #[test]
+    fn test_hunk_header_record_on_submodule_short_row() {
+        // With diff.submodule=short, delta draws the submodule's hunk as one
+        // row of commits. That row stands in for the hunk header, so it must
+        // carry the `h` record: without it a host cannot place the row.
+        let input = "\
+diff --git a/sub b/sub
+index 64a392c..676de96 160000
+--- a/sub
++++ b/sub
+@@ -1 +1 @@
+-Subproject commit 64a392c2ccaeea0acaef893ddb0024f3c939ffd9
++Subproject commit 676de96c0a8aefe32c4195376be47ebcce2b6703-dirty
+";
+        assert_snapshot!(visible_metadata_records(input, &[]), @r"
+        ⟦1;f;;;sub⟧sub
+        ⟦1;f;;;sub⟧───────────────────────────────────────────
+        ⟦1;h;1;;sub⟧64a392c2ccae..676de96c0a8a (dirty)
+        ");
+    }
+
+    #[test]
     fn test_no_file_header_record_on_an_unreadable_submodule_row() {
         // A row that opens with "Submodule " but states no submodule carries no
         // record: an empty path would hand the host a second file identity.
@@ -1205,6 +1227,26 @@ Binary files a/img.png and b/img.png differ
         ⟦1;f;;;img.png⟧img.png (binary file)
         ⟦1;f;;;img.png⟧───────────────────────────────────────────
         ");
+    }
+
+    #[test]
+    fn test_binary_file_hyperlink_targets_the_real_path() {
+        let input = "\
+diff --git a/img.png b/img.png
+index 0000000..a5d0c46 100644
+Binary files a/img.png and b/img.png differ
+";
+        let path = utils::path::fake_delta_cwd_for_tests().join("img.png");
+        DeltaTest::with_args(&[
+            "--hyperlinks",
+            "--hyperlinks-file-link-format",
+            "file://{path}",
+        ])
+        .with_input(input)
+        .expect_raw_contains(&format!(
+            "\x1b]8;;file://{}\x1b\\img.png\x1b]8;;\x1b\\ (binary file)",
+            path.display()
+        ));
     }
 
     #[test]

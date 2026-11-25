@@ -1,12 +1,14 @@
-//! `delta --tui` (alias `--gitu`): gitu, an interactive git client and pager,
-//! with delta as its renderer.
+//! `delta tui`: gitu, an interactive git client and pager, with delta as its
+//! renderer. `delta --tui` and `delta --gitu`, as delta 0.22.0 ran it, still do.
 
 use std::ffi::OsString;
 use std::sync::Arc;
 use std::{backtrace::Backtrace, env, panic};
 
 use ::gitu::cli::Args;
-use ::gitu::config::{self, ColorMode, Config, EnabledFeatures, RendererGitConfig};
+use ::gitu::config::{
+    self, ColorMode, Config, EnabledFeatures, RendererGitConfig, RendererOptions,
+};
 use ::gitu::{error::Error, term, Res};
 use clap::{CommandFactory, FromArgMatches};
 
@@ -17,12 +19,12 @@ const ABOUT: &str = "An interactive git client and pager, with delta as its rend
 Based on gitu by altsem (https://github.com/altsem/gitu), a git client inspired \
 by Magit, embedded via the delta-gitu fork (https://github.com/dandavison/gitu).";
 
-/// Where delta's own options go, for a user who gave them to `delta --tui`.
-const DELTA_OPTIONS_GO_IN_GIT_CONFIG: &str = "delta's own options cannot be given with --tui. \
+/// Where delta's own options go, for a user who gave them to `delta tui`.
+const DELTA_OPTIONS_GO_IN_GIT_CONFIG: &str = "delta's own options cannot be given with delta tui. \
 Set them in git config's [delta] section, or turn delta features on and off in the TUI with S, L and H.";
 
-/// Run gitu with `args`, which start after `--tui` or `--gitu`, returning the
-/// exit code.
+/// Run gitu with `args`, which start after `tui`, `--tui` or `--gitu`,
+/// returning the exit code.
 pub fn main(args: impl IntoIterator<Item = OsString>) -> i32 {
     let args = match parse(args) {
         Ok(args) => args,
@@ -45,12 +47,19 @@ pub fn main(args: impl IntoIterator<Item = OsString>) -> i32 {
     }
 }
 
+/// Whether this delta-gitu has `--agent-instructions`.
+pub fn has_agent_instructions() -> bool {
+    Args::command()
+        .get_arguments()
+        .any(|arg| arg.get_long() == Some("agent-instructions"))
+}
+
 fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Args, clap::Error> {
     let matches = Args::command()
-        .name("delta --tui")
-        .bin_name("delta --tui")
+        .name("delta tui")
+        .bin_name("delta tui")
         .about(ABOUT)
-        .try_get_matches_from(std::iter::once("delta --tui".into()).chain(args))?;
+        .try_get_matches_from(std::iter::once("delta tui".into()).chain(args))?;
     Args::from_arg_matches(&matches)
 }
 
@@ -72,12 +81,20 @@ pub fn misplaced_tui(args: impl IntoIterator<Item = OsString>) -> Option<String>
     if args.next().is_some_and(|arg| is_tui(&arg)) {
         return None;
     }
-    args.any(|arg| is_tui(&arg)).then(|| {
-        format!("--tui must be delta's first argument, as in `delta --tui`. {DELTA_OPTIONS_GO_IN_GIT_CONFIG}")
+    args.any(|arg| is_tui_option(&arg)).then(|| {
+        format!("To run the TUI, tui must be delta's first argument, as in `delta tui`. {DELTA_OPTIONS_GO_IN_GIT_CONFIG}")
     })
 }
 
+/// Whether `arg`, as delta's first argument, runs the TUI: `tui`, as `git` and
+/// `rg` run those programs, or `--tui`, or its alias `--gitu`.
 pub fn is_tui(arg: &OsString) -> bool {
+    arg == "tui" || is_tui_option(arg)
+}
+
+/// Whether `arg` is `--tui` or its alias `--gitu`, which delta would take as one
+/// of its own options anywhere but first.
+fn is_tui_option(arg: &OsString) -> bool {
     arg == "--tui" || arg == "--gitu"
 }
 
@@ -131,8 +148,10 @@ fn use_delta_as_renderer(config: &mut Config, delta: &str) {
 
 /// Tell gitu what delta does with the user's config: the mode it renders in, so
 /// gitu can offer the themes for that mode first, how to ask which features the
-/// user's config enables, so gitu can show them as on and turn them off, and how
-/// delta opens git config, so that gitu offers themes delta can find.
+/// user's config enables, so gitu can show them as on and turn them off, how
+/// delta opens git config, so that gitu offers themes delta can find, and how to
+/// ask what the user's config sets options gitu draws with to, such as
+/// `comment-style`, so they are set as delta's own are.
 fn tell_gitu_about_delta(config: &mut Config, opt: &crate::cli::Opt) {
     let renderer = &mut config.general.diff_renderer;
     renderer.color_mode = Some(color_mode(opt));
@@ -144,6 +163,28 @@ fn tell_gitu_about_delta(config: &mut Config, opt: &crate::cli::Opt) {
         enabled_features(&env, GitConfig::try_create(&env))
     });
     renderer.git_config = RendererGitConfig::new(|dir| crate::git_config::open(Some(dir)).1);
+    renderer.options = RendererOptions::new(
+        |dir, features, names| {
+            let env = options_env(dir, features);
+            option_values(&env, GitConfig::try_create(&env), names)
+        },
+        |dir, features, names| {
+            let env = options_env(dir, features);
+            option_lists(&env, GitConfig::try_create(&env), names)
+        },
+    );
+}
+
+/// delta's environment in `dir`, with `features` in force as `DELTA_FEATURES` gives them.
+fn options_env(dir: &std::path::Path, features: Option<&str>) -> crate::env::DeltaEnv {
+    let env = crate::env::DeltaEnv::init();
+    crate::env::DeltaEnv {
+        current_dir: Some(dir.to_path_buf()),
+        // gitu sets DELTA_FEATURES for the deltas it runs only when it turns features on
+        // or off; otherwise they take it from the environment, as this does.
+        features: features.map(String::from).or(env.features),
+        ..env
+    }
 }
 
 /// The features that `git_config`, as it is now, enables, by delta's name: those it names, not
@@ -169,6 +210,78 @@ fn enabled_features(env: &crate::env::DeltaEnv, git_config: Option<GitConfig>) -
         .split_whitespace()
         .filter(|feature| opt.computed.features_named_by_user.contains(*feature))
         .map(String::from)
+        .collect()
+}
+
+/// What `git_config` sets each of `names` to, as delta takes its own options from git config
+/// and the features in force, with `env`'s features (`DELTA_FEATURES`) in force too: `None` for
+/// one not set. The names are of options gitu draws with and delta does not use, such as
+/// `comment-style`; delta reads nothing but these values for them.
+fn option_values(
+    env: &crate::env::DeltaEnv,
+    git_config: Option<GitConfig>,
+    names: &[&str],
+) -> Vec<Option<String>> {
+    // gitu has the terminal, so delta must not ask it its background.
+    let args = ["delta", "--detect-dark-light=never"];
+    let mut opt = crate::cli::Opt::from_iter_and_git_config(env, args, git_config);
+    let mut git_config = opt.git_config.take();
+    let builtin_features = crate::features::make_builtin_features();
+    names
+        .iter()
+        .map(|name| {
+            crate::options::get::get_option_value::<String>(
+                name,
+                &builtin_features,
+                &opt,
+                &mut git_config,
+            )
+        })
+        .collect()
+}
+
+/// The items `git_config` gives each of `names`, a list gitu takes from delta's config such as
+/// `command`, lowest precedence first: those of each feature in force in turn, those
+/// `DELTA_FEATURES` or the command line turns on after those git config does, then those of
+/// `[delta]`. This is the order in which delta takes its own options, but simpler: it does not
+/// give a builtin feature's section, such as `[delta "side-by-side"]`, precedence over other
+/// features, as delta does for a single value.
+fn option_lists(
+    env: &crate::env::DeltaEnv,
+    git_config: Option<GitConfig>,
+    names: &[&str],
+) -> Vec<Vec<String>> {
+    // gitu has the terminal, so delta must not ask it its background.
+    let args = ["delta", "--detect-dark-light=never"];
+    let mut opt = crate::cli::Opt::from_iter_and_git_config(env, args, git_config);
+    let Some(git_config) = opt.git_config.take() else {
+        return vec![vec![]; names.len()];
+    };
+    let features: Vec<&str> = opt
+        .features
+        .as_deref()
+        .unwrap_or_default()
+        .split_whitespace()
+        .collect();
+    let from_command_line =
+        |feature: &&&str| opt.computed.command_line_features.contains(**feature);
+    let sections: Vec<String> = features
+        .iter()
+        .filter(|feature| !from_command_line(feature))
+        .chain(features.iter().filter(from_command_line))
+        .map(|feature| format!("delta.{feature}"))
+        .chain(["delta".to_owned()])
+        .collect();
+    names
+        .iter()
+        .map(|name| {
+            let mut items = vec![];
+            for section in &sections {
+                let regex = format!("^{}\\.{}$", regex::escape(section), regex::escape(name));
+                git_config.for_each(&regex, |_, value| items.extend(value.map(String::from)));
+            }
+            items
+        })
         .collect()
 }
 
@@ -206,6 +319,27 @@ mod tests {
         let message = error_message(&err);
         assert!(message.contains("'--side-by-side'"), "{}", message);
         assert!(message.contains("[delta]"), "{}", message);
+    }
+
+    /// `delta tui` is `delta --tui`, as `delta git` and `delta rg` run git and rg: as delta's first
+    /// argument only, so that a file named tui after another is a file to diff.
+    #[test]
+    fn test_tui_as_the_first_argument_is_the_tui() {
+        assert!(is_tui(&"tui".into()));
+        // As delta 0.22.0 ran it.
+        assert!(is_tui(&"--tui".into()));
+        assert!(is_tui(&"--gitu".into()));
+        assert_eq!(misplaced_tui(os_args(&["delta", "tui"])), None);
+        assert_eq!(misplaced_tui(os_args(&["delta", "a", "tui"])), None);
+    }
+
+    #[test]
+    fn test_the_tuis_help_says_delta_tui() {
+        let help = parse(os_args(&["--help"]))
+            .unwrap_err()
+            .render()
+            .to_string();
+        assert!(help.contains("Usage: delta tui"), "{}", help);
     }
 
     #[test]
@@ -437,6 +571,212 @@ mod tests {
         let enabled = enabled_features(&env, Some(git_config));
         fs::remove_file(path).unwrap();
         enabled
+    }
+
+    /// What gitu is told `git_config` sets `names` to, with `features` in force as
+    /// `DELTA_FEATURES` gives them.
+    fn values_with(
+        git_config: &str,
+        features: Option<&str>,
+        names: &[&str],
+    ) -> Vec<Option<String>> {
+        let path = std::env::temp_dir().join(format!(
+            "delta-gitu-test-values-{}-{:?}.gitconfig",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        let env = crate::env::DeltaEnv {
+            features: features.map(String::from),
+            ..crate::env::DeltaEnv::default()
+        };
+        let git_config = crate::tests::integration_test_utils::make_git_config(
+            &env,
+            git_config.as_bytes(),
+            path.to_str().unwrap(),
+            false,
+        );
+        let values = option_values(&env, Some(git_config), names);
+        fs::remove_file(path).unwrap();
+        values
+    }
+
+    #[test]
+    fn test_gitu_is_told_an_option_set_in_the_delta_section() {
+        assert_eq!(
+            values_with(
+                "[delta]\n\tcomment-style = red bold\n",
+                None,
+                &["comment-style", "comment-author-style"],
+            ),
+            [Some("red bold".to_owned()), None]
+        );
+    }
+
+    #[test]
+    fn test_gitu_is_told_an_option_set_by_a_feature_git_config_enables() {
+        let git_config =
+            "[delta]\n\tfeatures = my-theme\n[delta \"my-theme\"]\n\tcomment-style = red\n";
+        assert_eq!(
+            values_with(git_config, None, &["comment-style"]),
+            [Some("red".to_owned())]
+        );
+    }
+
+    #[test]
+    fn test_gitu_is_told_an_option_set_by_a_feature_it_turns_on() {
+        let git_config = "[delta \"my-theme\"]\n\tcomment-style = red\n";
+        assert_eq!(values_with(git_config, None, &["comment-style"]), [None]);
+        assert_eq!(
+            values_with(git_config, Some("+my-theme"), &["comment-style"]),
+            [Some("red".to_owned())]
+        );
+    }
+
+    /// The items gitu is told `git_config` gives the lists `names`, with `features` in force as
+    /// `DELTA_FEATURES` gives them.
+    fn lists_with(git_config: &str, features: Option<&str>, names: &[&str]) -> Vec<Vec<String>> {
+        let path = std::env::temp_dir().join(format!(
+            "delta-gitu-test-lists-{}-{:?}.gitconfig",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        let env = crate::env::DeltaEnv {
+            features: features.map(String::from),
+            ..crate::env::DeltaEnv::default()
+        };
+        let git_config = crate::tests::integration_test_utils::make_git_config(
+            &env,
+            git_config.as_bytes(),
+            path.to_str().unwrap(),
+            false,
+        );
+        let lists = option_lists(&env, Some(git_config), names);
+        fs::remove_file(path).unwrap();
+        lists
+    }
+
+    #[test]
+    fn test_gitu_is_told_a_lists_items_in_the_delta_section_and_each_feature_in_force() {
+        let git_config = "[delta]\n\tfeatures = a b\n\tcommand = x delta\n\
+                          [delta \"a\"]\n\tcommand = x a\n\tcommand = y a\n\
+                          [delta \"b\"]\n\tcommand = x b\n\
+                          [delta \"off\"]\n\tcommand = x off\n";
+        assert_eq!(
+            lists_with(git_config, None, &["command", "view"]),
+            [vec!["x a", "y a", "x b", "x delta"], vec![]]
+        );
+    }
+
+    #[test]
+    fn test_gitu_is_told_a_lists_items_in_a_feature_it_turns_on_after_git_configs() {
+        let git_config = "[delta]\n\tfeatures = b\n\
+                          [delta \"a\"]\n\tcommand = x a\n\
+                          [delta \"b\"]\n\tcommand = x b\n";
+        assert_eq!(
+            lists_with(git_config, Some("+a"), &["command"]),
+            [vec!["x b", "x a"]]
+        );
+    }
+
+    /// gitu's settings are options in delta's config that delta does not use, so none can have
+    /// the name of one delta does.
+    #[test]
+    fn test_no_setting_gitu_takes_from_deltas_config_is_a_delta_option() {
+        let deltas: Vec<String> = crate::cli::Opt::command()
+            .get_arguments()
+            .filter_map(|argument| argument.get_long().map(String::from))
+            .collect();
+        let taken: Vec<String> = config::delta_option_names()
+            .into_iter()
+            .filter(|name| deltas.contains(name))
+            .collect();
+        assert!(taken.is_empty(), "{:?}", taken);
+    }
+
+    /// The TUI's config as gitu resolves it from `git_config` through delta's own resolution of
+    /// options, with `features` in force as `DELTA_FEATURES` gives them.
+    fn tui_config_with(git_config: &str, features: Option<&str>) -> Config {
+        let path = std::env::temp_dir().join(format!(
+            "delta-gitu-test-tui-config-{}-{:?}.gitconfig",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        crate::tests::integration_test_utils::make_git_config(
+            &crate::env::DeltaEnv::default(),
+            git_config.as_bytes(),
+            path.to_str().unwrap(),
+            false,
+        );
+        let env_with = |features: Option<&str>| crate::env::DeltaEnv {
+            features: features.map(String::from),
+            ..crate::env::DeltaEnv::default()
+        };
+        let git_config_at = |path: &std::path::Path| {
+            Some(GitConfig::from_path(
+                &crate::env::DeltaEnv::default(),
+                path,
+                false,
+            ))
+        };
+        let mut config = configure("");
+        let (values_path, lists_path) = (path.clone(), path.clone());
+        config.general.diff_renderer.options = RendererOptions::new(
+            move |_, features, names| {
+                option_values(&env_with(features), git_config_at(&values_path), names)
+            },
+            move |_, features, names| {
+                option_lists(&env_with(features), git_config_at(&lists_path), names)
+            },
+        );
+        let resolved = config.resolved(&std::env::temp_dir(), features).unwrap();
+        fs::remove_file(path).unwrap();
+        resolved
+    }
+
+    /// A feature holding TUI settings: a setting, a style, a command and the command's key.
+    const TUI_FEATURE: &str = "[delta \"tui\"]\n\
+                               \tstart-folded = true\n\
+                               \thash-style = red\n\
+                               \tcommand = hello echo hello\n\
+                               \tfeature-key = hello t\n";
+
+    /// gitu's style types are its own, so the style is read from how it prints.
+    fn is_red(style: &config::StyleConfigEntry) -> bool {
+        format!("{style:?}").contains("fg: Some(Red)")
+    }
+
+    fn holds_the_tui_feature(config: &Config) -> bool {
+        config.general.start_folded
+            && is_red(&config.style.hash)
+            && config.general.commands.get("hello").map(String::as_str) == Some("echo hello")
+            && config.general.diff_renderer.feature_keys.get("hello") == Some(&'t')
+    }
+
+    #[test]
+    fn test_the_tuis_settings_in_a_feature_git_config_enables_are_in_force() {
+        let git_config = format!("[delta]\n\tfeatures = tui\n{TUI_FEATURE}");
+        assert!(holds_the_tui_feature(&tui_config_with(&git_config, None)));
+    }
+
+    #[test]
+    fn test_the_tuis_settings_in_a_feature_turned_on_by_delta_features_are_in_force() {
+        assert!(holds_the_tui_feature(&tui_config_with(
+            TUI_FEATURE,
+            Some("+tui")
+        )));
+    }
+
+    #[test]
+    fn test_the_tuis_settings_in_a_feature_not_in_force_are_not() {
+        let config = tui_config_with(TUI_FEATURE, None);
+        assert!(!config.general.start_folded);
+        assert!(!is_red(&config.style.hash));
+        assert!(config.general.commands.is_empty());
+        assert!(!config
+            .general
+            .diff_renderer
+            .feature_keys
+            .contains_key("hello"));
     }
 
     fn configure(toml: &str) -> Config {
