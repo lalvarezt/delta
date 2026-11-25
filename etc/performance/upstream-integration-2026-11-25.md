@@ -92,3 +92,23 @@ layouts. Coverage excludes editor actions, physical terminal redraw, live TUI
 staging, refresh, startup timing, release automation, Windows, and i686.
 Upstream's `--agent-instructions` test is ignored while `delta-gitu 0.1.27`
 lacks that flag.
+
+## Dependency update for the push
+
+The follow-up starts from `77ca44a`, the validated merge and refreshed audit.
+It locks `libz-sys` to 1.1.33 and `url` to 2.5.9. The latter requires
+`form_urlencoded` 1.2.3. The refreshed audit reports zero vulnerabilities
+and the same seven warnings.
+
+The release builds match byte for byte across all 66 frozen rendering cases.
+In a disposable Git repository containing only packed objects, both builds
+display the same patch in `delta tui show HEAD` and exit with status 0.
+The deprecated-option and pager-history checks pass. The full-history raw
+check still omits the same 21 binary-file notices.
+
+The dependency update uses 14 paired timing cases for isolated, configured,
+native lazygit, and hunk rendering. Thirteen show at most 1.3% slowdown.
+The remaining startup case is 1.10 ms slower in the first pass and 0.72 ms
+faster in a 31-pair recheck. The local evidence directory
+`.git/performance/delta-audit-update.0ldV5J` holds both executables, samples,
+logs, and the packed fixture.

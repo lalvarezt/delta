@@ -8994,5 +8994,3064 @@
         ]
       }
     ]
+  },
+  "securityUpdate": {
+    "taskStart": "77ca44aad8288f403d3ccc93969dcd7ed3d92e98",
+    "lockSha256": {
+      "before": "b5bd97b1f90a6cc064c9f4384f5f9aff879290e1bb3b1559b15da207757809a6",
+      "after": "654d5a740dadc4affb9f131c987ac3a54813b3b189cfdcced60be289419c20a4"
+    },
+    "binarySha256": {
+      "before": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29",
+      "after": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+    },
+    "check": [
+      "test result: ok. 577 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 1.70s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+    ],
+    "rendererOnly": [
+      "test result: ok. 556 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 1.40s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "shell": "deprecated=pass pager=pass raw=identical-baseline-failure",
+    "packedTui": {
+      "command": "delta tui show HEAD",
+      "repository": "count: 0\nsize: 0\nin-pack: 6\npacks: 1\nsize-pack: 1\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0",
+      "screenSha256": [
+        "a627aa3f2fb22c8ca9d84ff1a0befbcd7f484a1f5e32ef98912e82c313bb9020",
+        "a627aa3f2fb22c8ca9d84ff1a0befbcd7f484a1f5e32ef98912e82c313bb9020"
+      ],
+      "exit": [
+        0,
+        0
+      ]
+    },
+    "audit": {
+      "previousFindings": [
+        {
+          "id": "RUSTSEC-2026-0544",
+          "name": "libz-sys",
+          "version": "1.1.32"
+        },
+        {
+          "id": "RUSTSEC-2026-0592",
+          "name": "url",
+          "version": "2.5.8"
+        }
+      ],
+      "vulnerabilities": 0,
+      "warnings": [
+        {
+          "kind": "unmaintained",
+          "ids": [
+            "RUSTSEC-2021-0139",
+            "RUSTSEC-2025-0141",
+            "RUSTSEC-2026-0543",
+            "RUSTSEC-2024-0449",
+            "RUSTSEC-2024-0320"
+          ]
+        },
+        {
+          "kind": "unsound",
+          "ids": [
+            "RUSTSEC-2026-0183",
+            "RUSTSEC-2026-0184"
+          ]
+        }
+      ]
+    },
+    "benchmark": {
+      "controls": "Linux CPU 2, 100 columns, true color, and the frozen Catppuccin configuration and native lazygit flags where selected.",
+      "loadavg": "26.66 8.14 3.10 19/2279 203026",
+      "parity": [
+        {
+          "created_at": "2026-11-25T17:13:50.930Z",
+          "operation": "verify",
+          "suite": "isolated",
+          "label": "parity",
+          "runs": 15,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/tmp/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/tmp/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_FEATURES": "",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "empty",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "identical": true,
+              "before_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "after_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "before_bytes": 10,
+              "after_bytes": 10
+            },
+            {
+              "fixture": "empty",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "after_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "before_bytes": 10,
+              "after_bytes": 10
+            },
+            {
+              "fixture": "empty",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "after_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "before_bytes": 10,
+              "after_bytes": 10
+            },
+            {
+              "fixture": "tiny",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "identical": true,
+              "before_sha256": "51c221e8922c7596c04ef315c2f931be5afabca7eb6e6e5bddcf584b1ed7787b",
+              "after_sha256": "51c221e8922c7596c04ef315c2f931be5afabca7eb6e6e5bddcf584b1ed7787b",
+              "before_bytes": 877,
+              "after_bytes": 877
+            },
+            {
+              "fixture": "tiny",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "b687feac85eda11f99a6a98e72ef2606e68b437d22e9c817b80286a8efe9e7e1",
+              "after_sha256": "b687feac85eda11f99a6a98e72ef2606e68b437d22e9c817b80286a8efe9e7e1",
+              "before_bytes": 1057,
+              "after_bytes": 1057
+            },
+            {
+              "fixture": "tiny",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "63c3c71da38f017cfa8e4d98f65753f1040713c86136ae1d912971bab2fe872e",
+              "after_sha256": "63c3c71da38f017cfa8e4d98f65753f1040713c86136ae1d912971bab2fe872e",
+              "before_bytes": 766,
+              "after_bytes": 766
+            },
+            {
+              "fixture": "unicode",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "identical": true,
+              "before_sha256": "99bd4687122526335459d601aa347969316629693e251570652889e24586659f",
+              "after_sha256": "99bd4687122526335459d601aa347969316629693e251570652889e24586659f",
+              "before_bytes": 990,
+              "after_bytes": 990
+            },
+            {
+              "fixture": "unicode",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "c566ab3987f78339a80f1a1e056285841c8f8a62e6621e2ec2407be90c0febf4",
+              "after_sha256": "c566ab3987f78339a80f1a1e056285841c8f8a62e6621e2ec2407be90c0febf4",
+              "before_bytes": 1178,
+              "after_bytes": 1178
+            },
+            {
+              "fixture": "unicode",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "3e3795a5dee1f6f61cecdde04c6b069c42795b6833c12ad77fd4fe92b83c04d0",
+              "after_sha256": "3e3795a5dee1f6f61cecdde04c6b069c42795b6833c12ad77fd4fe92b83c04d0",
+              "before_bytes": 861,
+              "after_bytes": 861
+            },
+            {
+              "fixture": "long-lines",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "identical": true,
+              "before_sha256": "b5ed660b332b11e0af9fb4e752c9b2433deaaff9e873bb1b17ac5cad4d87cfbc",
+              "after_sha256": "b5ed660b332b11e0af9fb4e752c9b2433deaaff9e873bb1b17ac5cad4d87cfbc",
+              "before_bytes": 44201,
+              "after_bytes": 44201
+            },
+            {
+              "fixture": "long-lines",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "556d0398e8f8474e9c079ef6d92ea67082676151c9925b796ed9f19ff3d8ca97",
+              "after_sha256": "556d0398e8f8474e9c079ef6d92ea67082676151c9925b796ed9f19ff3d8ca97",
+              "before_bytes": 10737,
+              "after_bytes": 10737
+            },
+            {
+              "fixture": "long-lines",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "2b230017c0dc027589dc550d4f58112e49994002dade1c46bd62229d77ad33fe",
+              "after_sha256": "2b230017c0dc027589dc550d4f58112e49994002dade1c46bd62229d77ad33fe",
+              "before_bytes": 43921,
+              "after_bytes": 43921
+            },
+            {
+              "fixture": "unpaired",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "identical": true,
+              "before_sha256": "38dbefd84229795bcbf343ef3b237d0a9bde0002c15fe3b754acc86a2febce2d",
+              "after_sha256": "38dbefd84229795bcbf343ef3b237d0a9bde0002c15fe3b754acc86a2febce2d",
+              "before_bytes": 11152,
+              "after_bytes": 11152
+            },
+            {
+              "fixture": "unpaired",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "7c394b22bcca7f1351ebcf886892d3e8c4fbcab4dd52ca742b0e69fa7f55995a",
+              "after_sha256": "7c394b22bcca7f1351ebcf886892d3e8c4fbcab4dd52ca742b0e69fa7f55995a",
+              "before_bytes": 31751,
+              "after_bytes": 31751
+            },
+            {
+              "fixture": "unpaired",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "3455c497cd198bd2046270c6e53060dbbe0e0e4396b052c454dafaa15664da1b",
+              "after_sha256": "3455c497cd198bd2046270c6e53060dbbe0e0e4396b052c454dafaa15664da1b",
+              "before_bytes": 10727,
+              "after_bytes": 10727
+            },
+            {
+              "fixture": "rust-history",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "identical": true,
+              "before_sha256": "0f9c79c814a504474f23ee54d0ffa4f3ba3caf010fc5dd2d065cb905649b7261",
+              "after_sha256": "0f9c79c814a504474f23ee54d0ffa4f3ba3caf010fc5dd2d065cb905649b7261",
+              "before_bytes": 4072191,
+              "after_bytes": 4072191
+            },
+            {
+              "fixture": "rust-history",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "02a4987b0d1e0567bb5316e2c17b8b8c8f4c596437871f36a4e593d045e11fad",
+              "after_sha256": "02a4987b0d1e0567bb5316e2c17b8b8c8f4c596437871f36a4e593d045e11fad",
+              "before_bytes": 8338493,
+              "after_bytes": 8338493
+            },
+            {
+              "fixture": "rust-history",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "098a1ebfd279a0d7653b2f91c222cdd8d03b70b84cabb0b0c5c961e1b7ace8c9",
+              "after_sha256": "098a1ebfd279a0d7653b2f91c222cdd8d03b70b84cabb0b0c5c961e1b7ace8c9",
+              "before_bytes": 2849810,
+              "after_bytes": 2849810
+            },
+            {
+              "fixture": "go-small",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "identical": true,
+              "before_sha256": "019d33ffdaa2980158b79a56ef182471d635a3fb2cc837fe42cc1678a982da9d",
+              "after_sha256": "019d33ffdaa2980158b79a56ef182471d635a3fb2cc837fe42cc1678a982da9d",
+              "before_bytes": 11994,
+              "after_bytes": 11994
+            },
+            {
+              "fixture": "go-small",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "dce29ab7b0fbae9841a9339d129b2b970244d117ce8195dd160cbd5d01ccdd3b",
+              "after_sha256": "dce29ab7b0fbae9841a9339d129b2b970244d117ce8195dd160cbd5d01ccdd3b",
+              "before_bytes": 27484,
+              "after_bytes": 27484
+            },
+            {
+              "fixture": "go-small",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "2fc019a235f7e9b7fe9d367dd360668e6c824221973fc73ea577515c419b35c2",
+              "after_sha256": "2fc019a235f7e9b7fe9d367dd360668e6c824221973fc73ea577515c419b35c2",
+              "before_bytes": 9981,
+              "after_bytes": 9981
+            },
+            {
+              "fixture": "go-history",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "identical": true,
+              "before_sha256": "670ec7debd0bcdb665e09fc8544c49422cf919b46acf49a33a8a2f1eaf05eae7",
+              "after_sha256": "670ec7debd0bcdb665e09fc8544c49422cf919b46acf49a33a8a2f1eaf05eae7",
+              "before_bytes": 25481417,
+              "after_bytes": 25481417
+            },
+            {
+              "fixture": "go-history",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "96aa39def151bdc8da617489705c709cd16781f58b307590688ad07bd280c8df",
+              "after_sha256": "96aa39def151bdc8da617489705c709cd16781f58b307590688ad07bd280c8df",
+              "before_bytes": 49657323,
+              "after_bytes": 49657323
+            },
+            {
+              "fixture": "go-history",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "63311dfed444f813c1683a8b65afdbfa3706637a1f4bc1de2ccdcc545cdf41d2",
+              "after_sha256": "63311dfed444f813c1683a8b65afdbfa3706637a1f4bc1de2ccdcc545cdf41d2",
+              "before_bytes": 17166326,
+              "after_bytes": 17166326
+            }
+          ]
+        },
+        {
+          "created_at": "2026-11-25T17:15:46.563Z",
+          "operation": "verify",
+          "suite": "configured",
+          "label": "parity",
+          "runs": 15,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "empty",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "identical": true,
+              "before_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "after_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "before_bytes": 10,
+              "after_bytes": 10
+            },
+            {
+              "fixture": "empty",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "after_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "before_bytes": 10,
+              "after_bytes": 10
+            },
+            {
+              "fixture": "empty",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "after_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "before_bytes": 10,
+              "after_bytes": 10
+            },
+            {
+              "fixture": "tiny",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "identical": true,
+              "before_sha256": "63cccccf5ae9b76a3ebf000b647d94b67358e91fd9506d1da4aa4334caf17c1a",
+              "after_sha256": "63cccccf5ae9b76a3ebf000b647d94b67358e91fd9506d1da4aa4334caf17c1a",
+              "before_bytes": 1883,
+              "after_bytes": 1883
+            },
+            {
+              "fixture": "tiny",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "e7f2aaa98e88ddc2ce525325a86b1db1ca371f57418e30d6aa2ad3228ff0fc0b",
+              "after_sha256": "e7f2aaa98e88ddc2ce525325a86b1db1ca371f57418e30d6aa2ad3228ff0fc0b",
+              "before_bytes": 1796,
+              "after_bytes": 1796
+            },
+            {
+              "fixture": "tiny",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "37b2d8ac143a4b3f5d884aa48ba5c032a50dab77c5d4a808f999cec833b64b69",
+              "after_sha256": "37b2d8ac143a4b3f5d884aa48ba5c032a50dab77c5d4a808f999cec833b64b69",
+              "before_bytes": 1384,
+              "after_bytes": 1384
+            },
+            {
+              "fixture": "unicode",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "identical": true,
+              "before_sha256": "1988f660e92199893e686e1bfefc075dbab31453933bbc7de45b4ab448189201",
+              "after_sha256": "1988f660e92199893e686e1bfefc075dbab31453933bbc7de45b4ab448189201",
+              "before_bytes": 1819,
+              "after_bytes": 1819
+            },
+            {
+              "fixture": "unicode",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "a3394ed94e190003e5097cfd0208a7b1dfb9e047607d3ef563d3c611c4a03d23",
+              "after_sha256": "a3394ed94e190003e5097cfd0208a7b1dfb9e047607d3ef563d3c611c4a03d23",
+              "before_bytes": 1722,
+              "after_bytes": 1722
+            },
+            {
+              "fixture": "unicode",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "53daf363a3ca01d1c73e3662f692c47fce871757585ad482f87306e786e17416",
+              "after_sha256": "53daf363a3ca01d1c73e3662f692c47fce871757585ad482f87306e786e17416",
+              "before_bytes": 1493,
+              "after_bytes": 1493
+            },
+            {
+              "fixture": "long-lines",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "identical": true,
+              "before_sha256": "39dcf79c32b2f55d6267b2dde9b8fc1daa521ceae988bf4b46ba4ed7aebdb9e3",
+              "after_sha256": "39dcf79c32b2f55d6267b2dde9b8fc1daa521ceae988bf4b46ba4ed7aebdb9e3",
+              "before_bytes": 47366,
+              "after_bytes": 47366
+            },
+            {
+              "fixture": "long-lines",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "d66006c050dc5c7fa002ddaffa16361e20de8580d5460ad46989eb7eff03015d",
+              "after_sha256": "d66006c050dc5c7fa002ddaffa16361e20de8580d5460ad46989eb7eff03015d",
+              "before_bytes": 13446,
+              "after_bytes": 13446
+            },
+            {
+              "fixture": "long-lines",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "e813400a26df68b364091be0c65e81e1fc5d2032335789530292c02b08e9046f",
+              "after_sha256": "e813400a26df68b364091be0c65e81e1fc5d2032335789530292c02b08e9046f",
+              "before_bytes": 46838,
+              "after_bytes": 46838
+            },
+            {
+              "fixture": "unpaired",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "identical": true,
+              "before_sha256": "91285942f589c722e089a9b66b29befdbc8a94eb0af9ef5ae3167ecdc5bbaf8f",
+              "after_sha256": "91285942f589c722e089a9b66b29befdbc8a94eb0af9ef5ae3167ecdc5bbaf8f",
+              "before_bytes": 19903,
+              "after_bytes": 19903
+            },
+            {
+              "fixture": "unpaired",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "45478864c3586bf5a6ce32047f533517b48e9d015e310c4be812401db8bfe19e",
+              "after_sha256": "45478864c3586bf5a6ce32047f533517b48e9d015e310c4be812401db8bfe19e",
+              "before_bytes": 39567,
+              "after_bytes": 39567
+            },
+            {
+              "fixture": "unpaired",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "f1654385011c342aed35d22c12fa17218edb27445cc54b1595a4a9e977e3212a",
+              "after_sha256": "f1654385011c342aed35d22c12fa17218edb27445cc54b1595a4a9e977e3212a",
+              "before_bytes": 19253,
+              "after_bytes": 19253
+            },
+            {
+              "fixture": "rust-history",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "identical": true,
+              "before_sha256": "563ca463ed28bee3510c87a48bb80440408da0aa88253b19a550644d3a74fb57",
+              "after_sha256": "563ca463ed28bee3510c87a48bb80440408da0aa88253b19a550644d3a74fb57",
+              "before_bytes": 9434921,
+              "after_bytes": 9434921
+            },
+            {
+              "fixture": "rust-history",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "b7162ef9db96f413bf78963fa851f5fffb210f9878af672548cf98c7ba99e4b4",
+              "after_sha256": "b7162ef9db96f413bf78963fa851f5fffb210f9878af672548cf98c7ba99e4b4",
+              "before_bytes": 12184604,
+              "after_bytes": 12184604
+            },
+            {
+              "fixture": "rust-history",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "9307332e9ddd951ab218ea597d01f331a09dadd2ada96bf549d67aa0e9fca1fd",
+              "after_sha256": "9307332e9ddd951ab218ea597d01f331a09dadd2ada96bf549d67aa0e9fca1fd",
+              "before_bytes": 7395081,
+              "after_bytes": 7395081
+            },
+            {
+              "fixture": "go-small",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "identical": true,
+              "before_sha256": "f935ffed31ef4f189bebc384f6ca6d2d4f18b1eee04db782609c0f7a7e91f471",
+              "after_sha256": "f935ffed31ef4f189bebc384f6ca6d2d4f18b1eee04db782609c0f7a7e91f471",
+              "before_bytes": 27302,
+              "after_bytes": 27302
+            },
+            {
+              "fixture": "go-small",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "15ae16e36067e20964c24fd788101607864a46cd028533aa144e1f81f941624d",
+              "after_sha256": "15ae16e36067e20964c24fd788101607864a46cd028533aa144e1f81f941624d",
+              "before_bytes": 38710,
+              "after_bytes": 38710
+            },
+            {
+              "fixture": "go-small",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "0b945c0c68ac37f1ee5f842329523e5a986a1c77cfcd889b7799c5aa951a1432",
+              "after_sha256": "0b945c0c68ac37f1ee5f842329523e5a986a1c77cfcd889b7799c5aa951a1432",
+              "before_bytes": 24297,
+              "after_bytes": 24297
+            },
+            {
+              "fixture": "go-history",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "identical": true,
+              "before_sha256": "3472f6d00bc2c2ac2afd906ccd7579e70789d73115c026dfe4b2aef8b8780498",
+              "after_sha256": "3472f6d00bc2c2ac2afd906ccd7579e70789d73115c026dfe4b2aef8b8780498",
+              "before_bytes": 54380492,
+              "after_bytes": 54380492
+            },
+            {
+              "fixture": "go-history",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "6e66b539af5d05d2c09c01b97771cf45470a0b5fe55588fe3ddeb560e47df319",
+              "after_sha256": "6e66b539af5d05d2c09c01b97771cf45470a0b5fe55588fe3ddeb560e47df319",
+              "before_bytes": 70130075,
+              "after_bytes": 70130075
+            },
+            {
+              "fixture": "go-history",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "identical": true,
+              "before_sha256": "699ed7b50617a1a4eb6ccc01749c9b02e4f71fcb02d1a7bf6fd92d78c4e7a530",
+              "after_sha256": "699ed7b50617a1a4eb6ccc01749c9b02e4f71fcb02d1a7bf6fd92d78c4e7a530",
+              "before_bytes": 41054246,
+              "after_bytes": 41054246
+            }
+          ]
+        },
+        {
+          "created_at": "2026-11-25T17:15:58.196Z",
+          "operation": "verify",
+          "suite": "native",
+          "label": "parity",
+          "runs": 15,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "empty",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat"
+              ],
+              "identical": true,
+              "before_sha256": "1a33299fc80385e5f9efa379a9cb2d04f4407acf13ad86b2386ac670ba836108",
+              "after_sha256": "1a33299fc80385e5f9efa379a9cb2d04f4407acf13ad86b2386ac670ba836108",
+              "before_bytes": 11,
+              "after_bytes": 11
+            },
+            {
+              "fixture": "empty",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "1a33299fc80385e5f9efa379a9cb2d04f4407acf13ad86b2386ac670ba836108",
+              "after_sha256": "1a33299fc80385e5f9efa379a9cb2d04f4407acf13ad86b2386ac670ba836108",
+              "before_bytes": 11,
+              "after_bytes": 11
+            },
+            {
+              "fixture": "unicode",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat"
+              ],
+              "identical": true,
+              "before_sha256": "64014e7f64ada16331f8bf43aaea72557fdd8a48e3355836bb9f23a048683c41",
+              "after_sha256": "64014e7f64ada16331f8bf43aaea72557fdd8a48e3355836bb9f23a048683c41",
+              "before_bytes": 1910,
+              "after_bytes": 1910
+            },
+            {
+              "fixture": "unicode",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "7a164c74f2673239b6738ae070083cc1a4ba969826cd833656eeb6bdcd8cd671",
+              "after_sha256": "7a164c74f2673239b6738ae070083cc1a4ba969826cd833656eeb6bdcd8cd671",
+              "before_bytes": 1821,
+              "after_bytes": 1821
+            },
+            {
+              "fixture": "go-30",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat"
+              ],
+              "identical": true,
+              "before_sha256": "b042d603b74f5fcebc53ea399e691ae9f89ea7444796d94c4147c5d4b24dd437",
+              "after_sha256": "b042d603b74f5fcebc53ea399e691ae9f89ea7444796d94c4147c5d4b24dd437",
+              "before_bytes": 36597,
+              "after_bytes": 36597
+            },
+            {
+              "fixture": "go-30",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "eedbe6ade0f4dcc899b4788e0b4979237b2a8a2fabd4dcaefc1c21b27a56e15e",
+              "after_sha256": "eedbe6ade0f4dcc899b4788e0b4979237b2a8a2fabd4dcaefc1c21b27a56e15e",
+              "before_bytes": 33547,
+              "after_bytes": 33547
+            },
+            {
+              "fixture": "go-1000",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat"
+              ],
+              "identical": true,
+              "before_sha256": "a7e125b416c881f543a813a424ee3df9ccaa3ee0be979d61cd09a9287cb6daba",
+              "after_sha256": "a7e125b416c881f543a813a424ee3df9ccaa3ee0be979d61cd09a9287cb6daba",
+              "before_bytes": 978120,
+              "after_bytes": 978120
+            },
+            {
+              "fixture": "go-1000",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "3b3b5b85f7a8d7fda6cc796d21f7b9a2c4cead7f7796172cd93530ea7590b474",
+              "after_sha256": "3b3b5b85f7a8d7fda6cc796d21f7b9a2c4cead7f7796172cd93530ea7590b474",
+              "before_bytes": 1405702,
+              "after_bytes": 1405702
+            },
+            {
+              "fixture": "go-12000",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat"
+              ],
+              "identical": true,
+              "before_sha256": "ddf6e90438224a1b598527f5e719ba8e83477945e8c0f96cfe4e3df2ede7c533",
+              "after_sha256": "ddf6e90438224a1b598527f5e719ba8e83477945e8c0f96cfe4e3df2ede7c533",
+              "before_bytes": 11845310,
+              "after_bytes": 11845310
+            },
+            {
+              "fixture": "go-12000",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "d6a13704e928fa0edee5d3fa08c42851f7889bedc73804e30182db1625e68a45",
+              "after_sha256": "d6a13704e928fa0edee5d3fa08c42851f7889bedc73804e30182db1625e68a45",
+              "before_bytes": 17024602,
+              "after_bytes": 17024602
+            },
+            {
+              "fixture": "go-history-colored",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat"
+              ],
+              "identical": true,
+              "before_sha256": "9ad79c085a47ab17470112475015c4c1286a8137b3f06c9dd180443930e1b771",
+              "after_sha256": "9ad79c085a47ab17470112475015c4c1286a8137b3f06c9dd180443930e1b771",
+              "before_bytes": 54462405,
+              "after_bytes": 54462405
+            },
+            {
+              "fixture": "go-history-colored",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat",
+                "--side-by-side"
+              ],
+              "identical": true,
+              "before_sha256": "a764b739e15924df8606eacf90fb8958a0be76921abe47f1db8a8f48e18f01fb",
+              "after_sha256": "a764b739e15924df8606eacf90fb8958a0be76921abe47f1db8a8f48e18f01fb",
+              "before_bytes": 70067280,
+              "after_bytes": 70067280
+            }
+          ]
+        },
+        {
+          "created_at": "2026-11-25T17:16:00.780Z",
+          "operation": "verify",
+          "suite": "hunk",
+          "label": "parity",
+          "runs": 15,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "tiny",
+              "mode": "hunk",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "beforeArgs": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "identical": true,
+              "before_sha256": "e7f2aaa98e88ddc2ce525325a86b1db1ca371f57418e30d6aa2ad3228ff0fc0b",
+              "after_sha256": "e7f2aaa98e88ddc2ce525325a86b1db1ca371f57418e30d6aa2ad3228ff0fc0b",
+              "before_bytes": 1796,
+              "after_bytes": 1796
+            },
+            {
+              "fixture": "unicode",
+              "mode": "hunk",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "beforeArgs": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "identical": true,
+              "before_sha256": "a3394ed94e190003e5097cfd0208a7b1dfb9e047607d3ef563d3c611c4a03d23",
+              "after_sha256": "a3394ed94e190003e5097cfd0208a7b1dfb9e047607d3ef563d3c611c4a03d23",
+              "before_bytes": 1722,
+              "after_bytes": 1722
+            },
+            {
+              "fixture": "mixed-layout",
+              "mode": "hunk",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "beforeArgs": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "identical": true,
+              "before_sha256": "9d5d4a6c131abc0a65b0b0bfa3718174d44b0ce59e96d2895227feb056c6a3fa",
+              "after_sha256": "9d5d4a6c131abc0a65b0b0bfa3718174d44b0ce59e96d2895227feb056c6a3fa",
+              "before_bytes": 7347,
+              "after_bytes": 7347
+            },
+            {
+              "fixture": "large-context",
+              "mode": "hunk",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "beforeArgs": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "identical": true,
+              "before_sha256": "b84593018c81787a2f18855aa86a171244ce8ad63a3a7792ec79dadbed012d4c",
+              "after_sha256": "b84593018c81787a2f18855aa86a171244ce8ad63a3a7792ec79dadbed012d4c",
+              "before_bytes": 3587840,
+              "after_bytes": 3587840
+            },
+            {
+              "fixture": "go-12000",
+              "mode": "hunk",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "beforeArgs": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "identical": true,
+              "before_sha256": "1bc4d2d86fa5d96ae9ae7db4e69b437b0466c4fd21ef9e9d107c2e4c5d7c2562",
+              "after_sha256": "1bc4d2d86fa5d96ae9ae7db4e69b437b0466c4fd21ef9e9d107c2e4c5d7c2562",
+              "before_bytes": 17294896,
+              "after_bytes": 17294896
+            },
+            {
+              "fixture": "deleted-rust",
+              "mode": "hunk",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "beforeArgs": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "identical": true,
+              "before_sha256": "e1afd58eedec89d0f01ebe82514870aee34c7cbda05e4c01cc71d55aaec8df22",
+              "after_sha256": "e1afd58eedec89d0f01ebe82514870aee34c7cbda05e4c01cc71d55aaec8df22",
+              "before_bytes": 1653,
+              "after_bytes": 1653
+            }
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "created_at": "2026-11-25T17:17:05.930Z",
+          "operation": "compare",
+          "suite": "isolated",
+          "label": "security-update",
+          "runs": 15,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_FEATURES": "",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "empty",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "input_bytes": 0,
+              "identical": true,
+              "before_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "after_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "before": {
+                "median_ms": 17.345410999999984,
+                "mad_ms": 1.4462000000000614,
+                "samples_ms": [
+                  16.54082199999999,
+                  17.345410999999984,
+                  17.280641000000003,
+                  16.735691999999972,
+                  15.811504000000014,
+                  20.15085099999999,
+                  19.17459200000002,
+                  24.931974999999966,
+                  17.793416000000036,
+                  19.187875000000076,
+                  14.880258000000026,
+                  18.120502999999985,
+                  16.436793999999963,
+                  15.899210999999923,
+                  19.56939
+                ]
+              },
+              "after": {
+                "median_ms": 16.43487399999998,
+                "mad_ms": 0.7200900000000274,
+                "samples_ms": [
+                  13.24657400000001,
+                  15.851112999999998,
+                  13.978359000000012,
+                  16.949454000000003,
+                  18.663635999999997,
+                  16.88154099999997,
+                  16.43487399999998,
+                  17.151873999999964,
+                  17.154964000000007,
+                  21.317682000000048,
+                  16.38875299999995,
+                  13.956195999999977,
+                  17.265106999999944,
+                  16.000613999999928,
+                  15.175032999999985
+                ]
+              },
+              "change_percent": -5.249440327473398
+            },
+            {
+              "fixture": "tiny",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "input_sha256": "351ff059c4e1bcde225ded91657ae52b7a69659b89033b1ee50d8b772b0814ca",
+              "input_bytes": 179,
+              "identical": true,
+              "before_sha256": "63c3c71da38f017cfa8e4d98f65753f1040713c86136ae1d912971bab2fe872e",
+              "after_sha256": "63c3c71da38f017cfa8e4d98f65753f1040713c86136ae1d912971bab2fe872e",
+              "before": {
+                "median_ms": 16.250801000000024,
+                "mad_ms": 0.9322540000000572,
+                "samples_ms": [
+                  15.164723999999978,
+                  17.18305500000008,
+                  16.73589199999992,
+                  16.250801000000024,
+                  15.626233999999954,
+                  22.5317399999999,
+                  14.179789000000028,
+                  14.32815699999992,
+                  15.999843000000055,
+                  16.75878899999998,
+                  15.535668000000214,
+                  19.45179999999982,
+                  16.426332000000002,
+                  15.183219000000008,
+                  17.42588099999989
+                ]
+              },
+              "after": {
+                "median_ms": 17.34575700000005,
+                "mad_ms": 1.4791130000000976,
+                "samples_ms": [
+                  17.485831000000076,
+                  16.252096999999935,
+                  19.537611999999967,
+                  17.40376600000002,
+                  13.351257999999916,
+                  17.948348000000124,
+                  14.18638400000009,
+                  21.274063999999953,
+                  17.248174999999947,
+                  15.866643999999951,
+                  17.465371000000005,
+                  14.173616000000038,
+                  13.603435999999874,
+                  17.34575700000005,
+                  20.184304999999995
+                ]
+              },
+              "change_percent": 6.737858644629413
+            },
+            {
+              "fixture": "unicode",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--side-by-side"
+              ],
+              "input_sha256": "1d1a3fda631e75a03aa2b1be677d5c6ee8bdd68c6f6d7f68cf7f4db515de2e41",
+              "input_bytes": 198,
+              "identical": true,
+              "before_sha256": "c566ab3987f78339a80f1a1e056285841c8f8a62e6621e2ec2407be90c0febf4",
+              "after_sha256": "c566ab3987f78339a80f1a1e056285841c8f8a62e6621e2ec2407be90c0febf4",
+              "before": {
+                "median_ms": 23.161430999999993,
+                "mad_ms": 2.1160150000000613,
+                "samples_ms": [
+                  21.419145999999955,
+                  23.3904399999999,
+                  19.600116999999955,
+                  20.19956000000002,
+                  23.161430999999993,
+                  25.611679000000095,
+                  25.277446000000054,
+                  27.687893999999915,
+                  22.705782,
+                  23.794996000000083,
+                  32.84824200000003,
+                  19.29419199999984,
+                  24.427272000000357,
+                  22.256718999999975,
+                  19.179733999999826
+                ]
+              },
+              "after": {
+                "median_ms": 22.609803000000056,
+                "mad_ms": 1.273924999999963,
+                "samples_ms": [
+                  26.631718999999975,
+                  22.609803000000056,
+                  22.481893000000127,
+                  18.558725000000095,
+                  23.88372800000002,
+                  21.746775999999954,
+                  28.151372000000038,
+                  23.679374999999936,
+                  23.575491000000056,
+                  27.649366999999984,
+                  22.097968000000265,
+                  24.148005000000012,
+                  20.80711599999995,
+                  21.27523199999996,
+                  22.1526259999996
+                ]
+              },
+              "change_percent": -2.3816663141406846
+            },
+            {
+              "fixture": "long-lines",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "input_sha256": "fd305f19db35c22708541c8336fdb11e219af1a6ae42c5c6aa3f7ec79762825f",
+              "input_bytes": 42381,
+              "identical": true,
+              "before_sha256": "b5ed660b332b11e0af9fb4e752c9b2433deaaff9e873bb1b17ac5cad4d87cfbc",
+              "after_sha256": "b5ed660b332b11e0af9fb4e752c9b2433deaaff9e873bb1b17ac5cad4d87cfbc",
+              "before": {
+                "median_ms": 303.4127150000004,
+                "mad_ms": 11.869552000001931,
+                "samples_ms": [
+                  287.54659300000003,
+                  316.4544909999995,
+                  295.8775230000001,
+                  286.76570900000024,
+                  269.5899899999995,
+                  310.27827100000013,
+                  305.73690200000055,
+                  297.8458730000002,
+                  339.40632299999925,
+                  344.46449199999915,
+                  268.70372900000075,
+                  312.85736499999985,
+                  291.54316299999846,
+                  303.4127150000004,
+                  308.06726700000036
+                ]
+              },
+              "after": {
+                "median_ms": 299.783899,
+                "mad_ms": 8.961420999999973,
+                "samples_ms": [
+                  284.9339720000007,
+                  281.4687700000004,
+                  306.64113199999974,
+                  278.15790300000026,
+                  298.69122999999945,
+                  295.73950800000057,
+                  299.783899,
+                  325.6565609999998,
+                  261.0282189999998,
+                  304.65800899999886,
+                  306.0291649999999,
+                  323.02038399999947,
+                  308.74532,
+                  295.08851200000026,
+                  317.484824000001
+                ]
+              },
+              "change_percent": -1.1959999764678209
+            },
+            {
+              "fixture": "rust-history",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "input_sha256": "02b0c179a86ebf763a553aa92f7918eccd8d66ebf017cc1d21a2095112018d86",
+              "input_bytes": 886412,
+              "identical": true,
+              "before_sha256": "098a1ebfd279a0d7653b2f91c222cdd8d03b70b84cabb0b0c5c961e1b7ace8c9",
+              "after_sha256": "098a1ebfd279a0d7653b2f91c222cdd8d03b70b84cabb0b0c5c961e1b7ace8c9",
+              "before": {
+                "median_ms": 146.32252900000094,
+                "mad_ms": 7.923190000001341,
+                "samples_ms": [
+                  167.90460299999904,
+                  153.81329200000073,
+                  138.3993389999996,
+                  153.93613900000128,
+                  194.39292600000044,
+                  169.86894799999936,
+                  151.55735899999854,
+                  137.26094499999817,
+                  161.00681100000293,
+                  144.6111209999981,
+                  143.34515300000203,
+                  146.21719200000007,
+                  136.2201520000017,
+                  129.2117610000023,
+                  146.32252900000094
+                ]
+              },
+              "after": {
+                "median_ms": 146.62938400000166,
+                "mad_ms": 6.938303000000815,
+                "samples_ms": [
+                  165.24992399999974,
+                  159.12823299999945,
+                  146.82001800000035,
+                  144.589559,
+                  146.62938400000166,
+                  148.84754000000248,
+                  148.5428380000012,
+                  149.79369600000064,
+                  152.31577200000174,
+                  134.37575899999865,
+                  128.96499200000108,
+                  138.09233099999983,
+                  136.76588300000003,
+                  132.73646000000008,
+                  139.69108100000085
+                ]
+              },
+              "change_percent": 0.20971138354279883
+            }
+          ]
+        },
+        {
+          "created_at": "2026-11-25T17:17:23.680Z",
+          "operation": "compare",
+          "suite": "configured",
+          "label": "security-update",
+          "runs": 15,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "tiny",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "input_sha256": "351ff059c4e1bcde225ded91657ae52b7a69659b89033b1ee50d8b772b0814ca",
+              "input_bytes": 179,
+              "identical": true,
+              "before_sha256": "63cccccf5ae9b76a3ebf000b647d94b67358e91fd9506d1da4aa4334caf17c1a",
+              "after_sha256": "63cccccf5ae9b76a3ebf000b647d94b67358e91fd9506d1da4aa4334caf17c1a",
+              "before": {
+                "median_ms": 33.116833999999926,
+                "mad_ms": 2.5292919999998844,
+                "samples_ms": [
+                  30.58754200000004,
+                  29.121984999999995,
+                  31.64427699999993,
+                  27.239255999999955,
+                  28.39692500000001,
+                  30.057888000000048,
+                  28.14970799999992,
+                  34.543632,
+                  34.608151999999905,
+                  38.91586900000004,
+                  33.17447599999991,
+                  33.116833999999926,
+                  33.953743999999915,
+                  38.1920990000001,
+                  33.45796199999995
+                ]
+              },
+              "after": {
+                "median_ms": 32.59197499999999,
+                "mad_ms": 2.696348999999998,
+                "samples_ms": [
+                  32.59197499999999,
+                  31.530846999999994,
+                  29.112825000000043,
+                  29.895625999999993,
+                  29.531971999999996,
+                  28.911987000000067,
+                  29.726258999999914,
+                  30.666697999999997,
+                  37.45506599999999,
+                  42.24008700000002,
+                  33.69247700000005,
+                  33.780911999999944,
+                  36.61116300000003,
+                  34.19007899999997,
+                  34.34906500000011
+                ]
+              },
+              "change_percent": -1.584870703521768
+            },
+            {
+              "fixture": "long-lines",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              ],
+              "input_sha256": "fd305f19db35c22708541c8336fdb11e219af1a6ae42c5c6aa3f7ec79762825f",
+              "input_bytes": 42381,
+              "identical": true,
+              "before_sha256": "39dcf79c32b2f55d6267b2dde9b8fc1daa521ceae988bf4b46ba4ed7aebdb9e3",
+              "after_sha256": "39dcf79c32b2f55d6267b2dde9b8fc1daa521ceae988bf4b46ba4ed7aebdb9e3",
+              "before": {
+                "median_ms": 294.21473400000013,
+                "mad_ms": 8.777237000000241,
+                "samples_ms": [
+                  300.591543,
+                  326.2570939999996,
+                  315.8350739999996,
+                  293.09106299999985,
+                  285.4374969999999,
+                  294.21473400000013,
+                  296.1147289999999,
+                  295.15207100000043,
+                  286.8980569999985,
+                  277.7159639999991,
+                  290.07549199999994,
+                  317.23233000000073,
+                  351.45444900000075,
+                  169.52238399999987,
+                  186.72707099999934
+                ]
+              },
+              "after": {
+                "median_ms": 297.110458000001,
+                "mad_ms": 6.295978999998624,
+                "samples_ms": [
+                  299.9077540000003,
+                  348.7667940000001,
+                  298.01530300000013,
+                  303.40643699999964,
+                  300.8997899999995,
+                  287.35950499999944,
+                  297.8578889999999,
+                  272.74698699999954,
+                  301.59946200000013,
+                  292.7528710000006,
+                  288.58017500000096,
+                  297.110458000001,
+                  226.57675999999992,
+                  173.55616100000043,
+                  176.15376900000047
+                ]
+              },
+              "change_percent": 0.9842212728886857
+            },
+            {
+              "fixture": "rust-history",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--syntax-theme=none"
+              ],
+              "input_sha256": "02b0c179a86ebf763a553aa92f7918eccd8d66ebf017cc1d21a2095112018d86",
+              "input_bytes": 886412,
+              "identical": true,
+              "before_sha256": "9307332e9ddd951ab218ea597d01f331a09dadd2ada96bf549d67aa0e9fca1fd",
+              "after_sha256": "9307332e9ddd951ab218ea597d01f331a09dadd2ada96bf549d67aa0e9fca1fd",
+              "before": {
+                "median_ms": 127.81345800000054,
+                "mad_ms": 9.902186999999685,
+                "samples_ms": [
+                  137.71564500000022,
+                  206.25982300000032,
+                  127.81345800000054,
+                  128.89306999999826,
+                  122.15074300000015,
+                  98.64530600000035,
+                  98.3063519999996,
+                  118.78728600000068,
+                  109.01750300000094,
+                  130.44171500000084,
+                  128.82971700000053,
+                  133.89915499999915,
+                  144.16842300000098,
+                  112.05920200000037,
+                  103.95819100000153
+                ]
+              },
+              "after": {
+                "median_ms": 126.2282950000008,
+                "mad_ms": 14.65653999999995,
+                "samples_ms": [
+                  140.88483500000075,
+                  142.89524700000038,
+                  134.75862899999993,
+                  128.40707800000018,
+                  106.15957099999832,
+                  98.87631499999952,
+                  105.13691300000028,
+                  119.29179699999986,
+                  104.81379699999889,
+                  126.64183200000116,
+                  153.5546890000005,
+                  136.6702210000003,
+                  126.2282950000008,
+                  120.17886999999973,
+                  97.33839300000182
+                ]
+              },
+              "change_percent": -1.240216034214281
+            },
+            {
+              "fixture": "go-small",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side"
+              ],
+              "input_sha256": "58b07a8e927e5e1201c3b9419cf64030977f5a1ce5176dd22d2ca20bc87d5b8b",
+              "input_bytes": 3252,
+              "identical": true,
+              "before_sha256": "15ae16e36067e20964c24fd788101607864a46cd028533aa144e1f81f941624d",
+              "after_sha256": "15ae16e36067e20964c24fd788101607864a46cd028533aa144e1f81f941624d",
+              "before": {
+                "median_ms": 18.992201999997633,
+                "mad_ms": 0.15717500000391738,
+                "samples_ms": [
+                  19.194938000000548,
+                  20.26327300000048,
+                  19.285852999997587,
+                  18.89938500000062,
+                  19.14937700000155,
+                  18.99030700000003,
+                  18.94504600000073,
+                  18.992201999997633,
+                  19.208635999999387,
+                  19.11460100000113,
+                  17.284876999998232,
+                  16.670923999998195,
+                  16.308967000000848,
+                  18.997456000000966,
+                  18.840119000000414
+                ]
+              },
+              "after": {
+                "median_ms": 18.865700999998808,
+                "mad_ms": 0.7509219999992638,
+                "samples_ms": [
+                  22.031355999999505,
+                  20.811172999998234,
+                  19.263646999999764,
+                  19.27141599999959,
+                  18.865700999998808,
+                  18.751140000000305,
+                  18.8039609999978,
+                  18.8668170000019,
+                  19.085575000000972,
+                  18.114778999999544,
+                  17.16236200000276,
+                  16.767963000002055,
+                  17.017456999998103,
+                  19.72454099999959,
+                  17.28457399999752
+                ]
+              },
+              "change_percent": -0.6660681052088724
+            }
+          ]
+        },
+        {
+          "created_at": "2026-11-25T17:17:28.479Z",
+          "operation": "compare",
+          "suite": "native",
+          "label": "security-update",
+          "runs": 15,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "unicode",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat",
+                "--side-by-side"
+              ],
+              "input_sha256": "1d1a3fda631e75a03aa2b1be677d5c6ee8bdd68c6f6d7f68cf7f4db515de2e41",
+              "input_bytes": 198,
+              "identical": true,
+              "before_sha256": "7a164c74f2673239b6738ae070083cc1a4ba969826cd833656eeb6bdcd8cd671",
+              "after_sha256": "7a164c74f2673239b6738ae070083cc1a4ba969826cd833656eeb6bdcd8cd671",
+              "before": {
+                "median_ms": 12.047991999999994,
+                "mad_ms": 0.21735900000001607,
+                "samples_ms": [
+                  13.588224999999994,
+                  12.700862,
+                  12.202404000000001,
+                  12.047991999999994,
+                  11.999079000000023,
+                  12.073399999999992,
+                  11.850666999999987,
+                  11.771885999999995,
+                  12.579251999999997,
+                  11.665209000000004,
+                  12.088333000000034,
+                  11.706859000000009,
+                  11.719754000000023,
+                  12.063645000000008,
+                  11.830632999999978
+                ]
+              },
+              "after": {
+                "median_ms": 11.836259999999982,
+                "mad_ms": 0.08538199999998142,
+                "samples_ms": [
+                  12.72408200000001,
+                  12.415166999999997,
+                  11.894721000000004,
+                  11.716587000000004,
+                  11.904473999999993,
+                  11.750878,
+                  11.836259999999982,
+                  11.791788999999994,
+                  12.035464999999988,
+                  11.705885000000023,
+                  12.057810000000018,
+                  11.764184999999998,
+                  11.886911999999995,
+                  11.772491000000002,
+                  11.710680999999965
+                ]
+              },
+              "change_percent": -1.7574048853951085
+            },
+            {
+              "fixture": "go-30",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat"
+              ],
+              "input_sha256": "f10caaed68c6473d6e05c291494b12a54411bf2d8fa5e2949e29584c213d8493",
+              "input_bytes": 2587,
+              "identical": true,
+              "before_sha256": "b042d603b74f5fcebc53ea399e691ae9f89ea7444796d94c4147c5d4b24dd437",
+              "after_sha256": "b042d603b74f5fcebc53ea399e691ae9f89ea7444796d94c4147c5d4b24dd437",
+              "before": {
+                "median_ms": 13.723499999999945,
+                "mad_ms": 0.0711029999999937,
+                "samples_ms": [
+                  13.674786999999924,
+                  13.734377999999992,
+                  13.48958099999993,
+                  13.69159000000002,
+                  14.034355000000005,
+                  13.641790000000015,
+                  13.776329999999916,
+                  13.723499999999945,
+                  13.561119000000076,
+                  13.643172999999933,
+                  13.774932000000035,
+                  13.645753000000013,
+                  13.915845999999988,
+                  13.73377400000004,
+                  13.794602999999938
+                ]
+              },
+              "after": {
+                "median_ms": 13.900927000000024,
+                "mad_ms": 0.219037999999955,
+                "samples_ms": [
+                  13.657283000000007,
+                  13.571432999999956,
+                  14.036579000000074,
+                  13.741957999999954,
+                  14.805128999999965,
+                  14.440460999999914,
+                  14.002683999999931,
+                  13.697673000000009,
+                  14.139935000000037,
+                  13.971730999999977,
+                  14.253635000000031,
+                  13.900927000000024,
+                  13.68188900000007,
+                  13.67262100000005,
+                  13.740517000000068
+                ]
+              },
+              "change_percent": 1.2928698947067385
+            },
+            {
+              "fixture": "go-1000",
+              "mode": "side-by-side",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--lazygit-compat",
+                "--side-by-side"
+              ],
+              "input_sha256": "925aec65c7b5ca9179ac55a1e1002090b8f11b0cfcfbf677cc70efe005aeeaac",
+              "input_bytes": 87671,
+              "identical": true,
+              "before_sha256": "3b3b5b85f7a8d7fda6cc796d21f7b9a2c4cead7f7796172cd93530ea7590b474",
+              "after_sha256": "3b3b5b85f7a8d7fda6cc796d21f7b9a2c4cead7f7796172cd93530ea7590b474",
+              "before": {
+                "median_ms": 96.37610200000017,
+                "mad_ms": 1.062626999999793,
+                "samples_ms": [
+                  101.00406599999997,
+                  97.89001499999995,
+                  99.94389899999987,
+                  96.27175100000022,
+                  95.65746200000012,
+                  95.794261,
+                  94.79156999999987,
+                  95.7261669999998,
+                  95.02710100000013,
+                  97.48739999999998,
+                  97.43872899999997,
+                  96.74021099999982,
+                  136.08459200000016,
+                  95.78954299999987,
+                  96.37610200000017
+                ]
+              },
+              "after": {
+                "median_ms": 96.75993599999993,
+                "mad_ms": 0.8079299999999421,
+                "samples_ms": [
+                  100.60945200000015,
+                  102.24656299999992,
+                  96.79942600000004,
+                  95.95200599999998,
+                  96.1166659999999,
+                  95.80948899999976,
+                  96.75993599999993,
+                  96.27353399999993,
+                  97.9014830000001,
+                  99.35927400000037,
+                  102.38355600000023,
+                  96.63792400000011,
+                  99.6849659999998,
+                  96.23822500000006,
+                  96.10754999999972
+                ]
+              },
+              "change_percent": 0.3982667819453223
+            }
+          ]
+        },
+        {
+          "created_at": "2026-11-25T17:17:31.177Z",
+          "operation": "compare",
+          "suite": "hunk",
+          "label": "security-update",
+          "runs": 15,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "mixed-layout",
+              "mode": "hunk",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "beforeArgs": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "input_sha256": "e594118b41f900f7b8a9c35aa478c7eacd990e8a2c2b631871ca5cba21966f73",
+              "input_bytes": 301,
+              "identical": true,
+              "before_sha256": "9d5d4a6c131abc0a65b0b0bfa3718174d44b0ce59e96d2895227feb056c6a3fa",
+              "after_sha256": "9d5d4a6c131abc0a65b0b0bfa3718174d44b0ce59e96d2895227feb056c6a3fa",
+              "before": {
+                "median_ms": 12.956647999999973,
+                "mad_ms": 0.33282099999996717,
+                "samples_ms": [
+                  13.20145100000002,
+                  14.080071000000004,
+                  14.408971000000008,
+                  12.623827000000006,
+                  12.633906999999965,
+                  14.080937000000006,
+                  14.74296099999998,
+                  13.749622000000045,
+                  13.397410000000036,
+                  12.677108000000032,
+                  12.760035000000016,
+                  12.742676999999958,
+                  12.797596999999996,
+                  12.956647999999973,
+                  12.559243000000038
+                ]
+              },
+              "after": {
+                "median_ms": 12.80991499999999,
+                "mad_ms": 0.1878059999999664,
+                "samples_ms": [
+                  15.217904000000004,
+                  14.559375999999986,
+                  12.858335000000011,
+                  12.532534999999996,
+                  12.80991499999999,
+                  12.807191000000046,
+                  15.513840000000016,
+                  14.267831999999999,
+                  12.748605999999995,
+                  12.743153000000007,
+                  12.667647999999986,
+                  12.498707999999965,
+                  12.968389000000002,
+                  13.924963999999989,
+                  12.622109000000023
+                ]
+              },
+              "change_percent": -1.1324919840377201
+            },
+            {
+              "fixture": "large-context",
+              "mode": "hunk",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "beforeArgs": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--config",
+                "/tmp/delta-upstream-2026-11-25.IJVkRM/configured.gitconfig",
+                "--hyperlinks",
+                "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}",
+                "--side-by-side=hunk"
+              ],
+              "input_sha256": "a131b6dc2c973c1396ff5135f08a5438c95d3818fe6a83e2f02fe97997ff6dde",
+              "input_bytes": 288996,
+              "identical": true,
+              "before_sha256": "b84593018c81787a2f18855aa86a171244ce8ad63a3a7792ec79dadbed012d4c",
+              "after_sha256": "b84593018c81787a2f18855aa86a171244ce8ad63a3a7792ec79dadbed012d4c",
+              "before": {
+                "median_ms": 53.94469200000003,
+                "mad_ms": 0.36049899999989066,
+                "samples_ms": [
+                  53.34309999999982,
+                  53.94469200000003,
+                  54.14026599999988,
+                  53.24672200000009,
+                  54.55823699999996,
+                  53.97649699999988,
+                  54.00798299999997,
+                  53.22900900000013,
+                  54.131808999999976,
+                  53.14467599999989,
+                  53.829705000000104,
+                  53.22672300000022,
+                  54.30519099999992,
+                  53.59823400000005,
+                  54.35699599999998
+                ]
+              },
+              "after": {
+                "median_ms": 53.58481699999993,
+                "mad_ms": 0.5936200000001008,
+                "samples_ms": [
+                  52.92046100000016,
+                  54.553664000000026,
+                  54.49973,
+                  53.7043900000001,
+                  54.06994799999984,
+                  52.743292999999994,
+                  53.83035799999993,
+                  55.92619400000012,
+                  54.77735499999994,
+                  52.99119699999983,
+                  53.58481699999993,
+                  53.09110099999998,
+                  52.72542599999997,
+                  53.532582000000275,
+                  53.55212299999994
+                ]
+              },
+              "change_percent": -0.6671184627397686
+            }
+          ]
+        }
+      ],
+      "rechecks": [
+        {
+          "created_at": "2026-11-25T17:18:12.639Z",
+          "operation": "compare",
+          "suite": "isolated",
+          "label": "security-recheck",
+          "runs": 31,
+          "warmups": 3,
+          "equivalentSideConfiguration": false,
+          "explicitGutters": false,
+          "manifest_sha256": "1ccb884994560b90ac14bd096d680f14119f43c9c7757e1f2c76562aa31f03eb",
+          "binaries": [
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/before",
+              "sha256": "ef9d1921b28979a51114194cd54efb4f93e744478fab6987626bdf2a87334a29"
+            },
+            {
+              "path": "/home/lalvarezt/git-repos/delta/.git/performance/delta-audit-update.0ldV5J/after",
+              "sha256": "03521627943460f60e765941ac692802e6e2c01b893e513586fe786a422a1a1b"
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor",
+            "TERM": "xterm-256color",
+            "OSC1717": "V1",
+            "DELTA_FEATURES": "",
+            "DELTA_PAGER": "cat",
+            "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_COUNT": "0"
+          },
+          "controls": {
+            "cpu": 2,
+            "architecture": "x64",
+            "node": "v26.13.1",
+            "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+            "cpuTopology": [
+              "0,0,0,5000.0000",
+              "1,0,0,5000.0000",
+              "2,1,0,5000.0000",
+              "3,1,0,5000.0000",
+              "4,2,0,5200.0000",
+              "5,2,0,5200.0000",
+              "6,3,0,5200.0000",
+              "7,3,0,5200.0000"
+            ],
+            "environment": {
+              "COLORTERM": "truecolor",
+              "TERM": "xterm-256color",
+              "OSC1717": "V1",
+              "DELTA_FEATURES": "",
+              "DELTA_PAGER": "cat",
+              "BAT_CACHE_PATH": "/tmp/delta-upstream-2026-11-25.IJVkRM/assets"
+            },
+            "configurationHandling": {
+              "isolated": "--no-gitconfig and empty DELTA_FEATURES",
+              "configured": "explicit --config frozen file; DELTA_FEATURES unset; effective Catppuccin feature and theme asserted before timing"
+            },
+            "taskStart": "2026-11-25T15:34:27.322Z",
+            "oldMeasurementsReused": false,
+            "configurationMatchesCurrent": true,
+            "cpuModel": "13th Gen Intel(R) Core(TM) i7-1370P",
+            "kernel": "7.2.14-arch1-1",
+            "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+            "compilerProfiles": "Repository defaults, release thin LTO and 1 codegen unit",
+            "scalingGovernor": "powersave"
+          },
+          "results": [
+            {
+              "fixture": "empty",
+              "mode": "unified",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark"
+              ],
+              "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "input_bytes": 0,
+              "identical": true,
+              "before_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "after_sha256": "b2be4841ae2a20845564d79ffd281ad91a1d8c067921f396bcee4a639b643357",
+              "before": {
+                "median_ms": 10.506939999999986,
+                "mad_ms": 1.406110999999953,
+                "samples_ms": [
+                  9.209500999999989,
+                  11.663691999999998,
+                  13.385001000000017,
+                  12.729084999999998,
+                  11.949927000000002,
+                  11.770499000000001,
+                  11.94238200000001,
+                  12.395060999999998,
+                  11.41201000000001,
+                  12.295209999999997,
+                  11.572260999999969,
+                  9.876229000000023,
+                  9.908348000000046,
+                  12.076144999999997,
+                  10.88668899999999,
+                  9.06367499999999,
+                  9.047049000000015,
+                  9.100829000000033,
+                  9.238715000000013,
+                  8.700700999999981,
+                  7.6896039999999175,
+                  9.312315000000012,
+                  10.506939999999986,
+                  9.098465999999917,
+                  8.629026999999951,
+                  7.817483000000038,
+                  10.89861499999995,
+                  11.263905000000022,
+                  9.38324399999999,
+                  9.024404000000004,
+                  10.928649999999948
+                ]
+              },
+              "after": {
+                "median_ms": 9.967483999999956,
+                "mad_ms": 0.6721190000000092,
+                "samples_ms": [
+                  9.948976000000016,
+                  10.591228000000001,
+                  7.419344999999993,
+                  10.535506999999996,
+                  12.227952000000016,
+                  11.840710000000001,
+                  10.606587999999988,
+                  8.730709999999988,
+                  9.51545299999998,
+                  10.559699000000023,
+                  9.967483999999956,
+                  9.879712999999981,
+                  9.995059000000026,
+                  10.070821000000024,
+                  8.697699,
+                  8.141449000000023,
+                  8.337805000000003,
+                  8.896057999999982,
+                  10.485053999999934,
+                  9.682253999999944,
+                  10.639602999999966,
+                  8.982117000000017,
+                  7.687133000000017,
+                  8.354457999999909,
+                  8.217915999999946,
+                  10.02950599999997,
+                  11.581368999999995,
+                  11.309168,
+                  9.529913000000079,
+                  10.159509999999955,
+                  10.895710000000008
+                ]
+              },
+              "change_percent": -5.1342826741185394
+            },
+            {
+              "fixture": "tiny",
+              "mode": "no-syntax",
+              "args": [
+                "--paging=never",
+                "--width=100",
+                "--true-color=always",
+                "--no-gitconfig",
+                "--dark",
+                "--syntax-theme=none"
+              ],
+              "input_sha256": "351ff059c4e1bcde225ded91657ae52b7a69659b89033b1ee50d8b772b0814ca",
+              "input_bytes": 179,
+              "identical": true,
+              "before_sha256": "63c3c71da38f017cfa8e4d98f65753f1040713c86136ae1d912971bab2fe872e",
+              "after_sha256": "63c3c71da38f017cfa8e4d98f65753f1040713c86136ae1d912971bab2fe872e",
+              "before": {
+                "median_ms": 10.601153999999951,
+                "mad_ms": 0.5873359999999366,
+                "samples_ms": [
+                  11.086932000000047,
+                  9.158367999999996,
+                  10.013818000000015,
+                  10.601153999999951,
+                  10.970245999999975,
+                  10.250445000000013,
+                  9.639965999999959,
+                  11.017533999999955,
+                  11.190533999999957,
+                  11.1951150000001,
+                  8.292720000000145,
+                  8.387557000000015,
+                  10.80802800000015,
+                  8.596821999999975,
+                  10.10259300000007,
+                  11.70585600000004,
+                  11.676707999999962,
+                  10.85260200000016,
+                  10.1886649999999,
+                  12.13723200000004,
+                  8.825107000000116,
+                  10.88777600000003,
+                  10.986202000000048,
+                  11.169002000000091,
+                  10.991560000000163,
+                  8.15620100000001,
+                  8.707709000000023,
+                  10.226761000000124,
+                  8.856961000000183,
+                  10.987140999999838,
+                  9.087460999999848
+                ]
+              },
+              "after": {
+                "median_ms": 9.882546999999931,
+                "mad_ms": 0.8872160000000804,
+                "samples_ms": [
+                  8.738292999999999,
+                  10.572406999999998,
+                  11.459475999999995,
+                  9.041684000000032,
+                  11.143177000000037,
+                  10.051517999999987,
+                  9.636472000000026,
+                  8.19206799999995,
+                  8.664985000000001,
+                  10.626171999999997,
+                  10.111948000000211,
+                  11.659515000000056,
+                  8.796546999999919,
+                  9.343884000000116,
+                  8.202828999999838,
+                  10.337587999999869,
+                  11.348048999999946,
+                  10.657288999999992,
+                  9.882546999999931,
+                  10.82484599999998,
+                  9.517651999999998,
+                  9.372007999999823,
+                  10.465542000000141,
+                  8.445517999999993,
+                  10.854181000000153,
+                  6.554619999999886,
+                  8.463709999999992,
+                  8.868023999999878,
+                  9.670305000000099,
+                  10.264332000000195,
+                  10.769763000000012
+                ]
+              },
+              "change_percent": -6.778573351542894
+            }
+          ]
+        }
+      ]
+    },
+    "commands": [
+      "#!/usr/bin/env bash",
+      "set -euo pipefail",
+      ": \"$DELTA_BENCH_DIR\"",
+      "d=$DELTA_BENCH_DIR",
+      "# Run from task-start checkout with the previous merge's fixtures and assets.",
+      "just build",
+      "cp target/release/delta \"$d/before\"",
+      "cp Cargo.lock \"$d/before-Cargo.lock\"",
+      "cargo update -p libz-sys --precise 1.1.33",
+      "cargo update -p url --precise 2.5.9",
+      "just format",
+      "just check",
+      "cp target/release/delta \"$d/after\"",
+      "cargo audit",
+      "cargo audit --json --no-fetch --file \"$d/before-Cargo.lock\" || test \"$?\" -eq 1",
+      "cargo audit --json --no-fetch",
+      "# In the frozen packed fixture, run each binary as \"delta tui show HEAD\".",
+      "# Capture the visible tmux pane, then press q and check status 0.",
+      "git -C \"$d/packed\" count-objects -v",
+      "for name in before after; do",
+      "  bash tests/test_deprecated_options \"$d/$name\"",
+      "  XDG_DATA_HOME=\"$d/$name-xdg-data\" DELTA_TEST_LESS_HISTORY=\"$d/$name-lesshst\" \\",
+      "    script -q -e -c \"bash '$d/test_navigate_less_history_file' '$d/$name'\" /dev/null",
+      "  bash tests/test_raw_output_matches_git_on_full_repo_history \"$d/$name\" \\",
+      "    >\"$d/reproduced-$name-raw.log\" || test \"$?\" -eq 1",
+      "done",
+      "cmp <(tail -n +3 \"$d/reproduced-before-raw.log\") <(tail -n +3 \"$d/reproduced-after-raw.log\")",
+      "for suite in isolated configured native hunk; do",
+      "  taskset -c 2 node \"$d/bench.mjs\" verify \"$suite\" parity 15",
+      "  case \"$suite\" in",
+      "    isolated) selection=empty/unified,tiny/no-syntax,unicode/side-by-side,long-lines/unified,rust-history/no-syntax ;;",
+      "    configured) selection=tiny/unified,go-small/side-by-side,long-lines/unified,rust-history/no-syntax ;;",
+      "    native) selection=go-30/unified,go-1000/side-by-side,unicode/side-by-side ;;",
+      "    hunk) selection=mixed-layout/hunk,large-context/hunk ;;",
+      "  esac",
+      "  DELTA_BENCH_CASES=\"$selection\" taskset -c 2 node \"$d/bench.mjs\" compare \"$suite\" security-update 15",
+      "done",
+      "DELTA_BENCH_CASES=empty/unified,tiny/no-syntax taskset -c 2 node \"$d/bench.mjs\" compare isolated security-recheck 31",
+      "cargo test --no-default-features --locked"
+    ],
+    "localEvidence": ".git/performance/delta-audit-update.0ldV5J"
   }
 }
