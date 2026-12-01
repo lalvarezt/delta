@@ -178,18 +178,30 @@ pub fn paint_minus_and_plus_lines_side_by_side(
     // in the single-column order (all minus, then all plus) so the line-number
     // counters advance exactly as the unified emitter's. A wrapped continuation
     // row re-emits its primary line's record (osc_for_line handles this), so
-    // every visual row of a wrapped line carries the identity. They are looked
-    // up by the same index that selects the line's state below.
+    // every visual row of a wrapped line carries the identity. Use the original
+    // state for primary rows because wrapping gives them unified paint states.
     let metadata_oscs = diff_line_metadata.as_mut().map(|md| {
+        let mut panel_oscs = |original: &[(String, State)], states: &[State]| {
+            let mut original = original.iter();
+            states
+                .iter()
+                .map(|state| {
+                    let state = match state {
+                        State::HunkMinusWrapped | State::HunkPlusWrapped => state,
+                        _ => {
+                            &original
+                                .next()
+                                .expect("each primary row has an input line")
+                                .1
+                        }
+                    };
+                    md.osc_for_line(state)
+                })
+                .collect::<Vec<_>>()
+        };
         LeftRight::new(
-            line_states[Left]
-                .iter()
-                .map(|state| md.osc_for_line(state))
-                .collect::<Vec<_>>(),
-            line_states[Right]
-                .iter()
-                .map(|state| md.osc_for_line(state))
-                .collect::<Vec<_>>(),
+            panel_oscs(lines[Left], &line_states[Left]),
+            panel_oscs(lines[Right], &line_states[Right]),
         )
     });
 

@@ -485,19 +485,19 @@ ancestor ⟶   HEAD │
             "--hunk-header-style",
             "omit",
         ]);
-        let output = integration_test_utils::run_delta_with_diff_line_metadata(
-            GIT_MERGE_CONFLICT_WITH_REMOVED_LINE,
-            &config,
-        );
-        let records: Vec<Vec<String>> = recorded_rows(&output)
-            .iter()
-            .map(|row| {
-                row.split('⟦')
-                    .skip(1)
-                    .map(|record| record.split('⟧').next().unwrap().to_string())
-                    .collect()
-            })
-            .collect();
+        let render_records = |input: &str| -> Vec<Vec<String>> {
+            let output = integration_test_utils::run_delta_with_diff_line_metadata(input, &config);
+            recorded_rows(&output)
+                .iter()
+                .map(|row| {
+                    row.split('⟦')
+                        .skip(1)
+                        .map(|record| record.split('⟧').next().unwrap().to_string())
+                        .collect()
+                })
+                .collect()
+        };
+        let records = render_records(GIT_MERGE_CONFLICT_WITH_REMOVED_LINE);
         assert_eq!(
             records,
             [
@@ -512,6 +512,14 @@ ancestor ⟶   HEAD │
                 vec!["1;c;10;;f", "1;c;10;;f"],
             ]
         );
+
+        let longer_lines = GIT_MERGE_CONFLICT_WITH_REMOVED_LINE
+            .replace(" +hi\n", &format!(" +hi {}\n", "x".repeat(60)))
+            .replace("+ hey\n", &format!("+ hey {}\n", "z".repeat(60)));
+        let mut wrapped_records = render_records(&longer_lines);
+        assert!(wrapped_records.len() > records.len());
+        wrapped_records.dedup();
+        assert_eq!(wrapped_records, records);
     }
 
     #[test]
