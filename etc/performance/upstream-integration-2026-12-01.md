@@ -104,3 +104,28 @@ fixtures, probe scripts, and logs. [Raw validation data](data/upstream-integrati
 The Linux checks cover terminal startup, rendering, cancellation, and
 closed output. Coverage excludes live TUI staging, editor and terminal
 redraw, wheel builds, release publishing, and other platforms.
+
+## Sol review follow-up
+
+GPT-6.2 Sol reviewed merge `7fc6483` against its first parent, `da8d0f2`.
+Round one found three issues. Round two approved all three fixups with no
+new findings. Token usage was unavailable.
+
+| Finding | Fixup | Evidence |
+| --- | --- | --- |
+| S1, blocker | `957e101` | Wrapped combined-diff rows reuse the primary row's OSC 1717 identity. Narrow and wide layouts report the same source lines. The rendered text and styles match the reviewed merge. |
+| S2, should | `b46fb93` | TUI callbacks use the inherited terminal background without querying the terminal. The test checks light, dark, and an explicit dark override. |
+| S3, should | `3830649` | A recording `less` received `-R -S` from `BAT_PAGER` and `DELTA_PAGER`. Delta still passes its ANSI default for generic `PAGER`. |
+
+`just check` passed 607 tests, with eight ignored. The renderer-only,
+OSC-inherited terminal, and isolated pager-history checks passed. The
+raw-history check still omits the same 21 binary-file notices. All 12
+ordinary rendering cases matched byte for byte. The wrapped combined-diff
+timing measured 35.27 and 35.41 ms before and after. The live TUI smoke test
+used the host's unified layout. The inherited layout check exercised the
+callback directly.
+
+The reviewed diff grew from 33 files with 1,492 insertions and 180 deletions
+to 34 files with 1,605 insertions and 249 deletions, excluding the original
+measurements JSON. Follow-up logs and samples are in
+`.git/performance/delta-sol-loop-7fc6483.jCjmWF`.
