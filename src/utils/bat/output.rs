@@ -98,31 +98,13 @@ impl OutputType {
         pager_from_config: Option<String>,
         config: &PagerCfg,
     ) -> Result<Self> {
-        let mut replace_arguments_to_less = false;
-
-        let pager_from_env = match env.pagers.clone() {
-            (Some(delta_pager), _) => Some(delta_pager),
-            (_, Some(pager)) => {
-                // less needs to be called with the '-R' option in order to properly interpret ANSI
-                // color sequences. If someone has set PAGER="less -F", we therefore need to
-                // overwrite the arguments and add '-R'.
-                // We only do this for PAGER, since it is used in other contexts.
-                replace_arguments_to_less = true;
-                Some(pager)
-            }
-            _ => None,
+        let (command, replace_arguments_to_less) = match (pager_from_config.as_deref(), &env.pager)
+        {
+            (Some(command), _) => (command, false),
+            (None, Some(pager)) => (pager.command.as_str(), pager.replace_less_arguments),
+            (None, None) => ("less", false),
         };
-
-        if pager_from_config.is_some() {
-            replace_arguments_to_less = false;
-        }
-
-        let pager_cmd = shell_words::split(
-            &pager_from_config
-                .or(pager_from_env)
-                .unwrap_or_else(|| String::from("less")),
-        )
-        .context("Could not parse pager command.")?;
+        let pager_cmd = shell_words::split(command).context("Could not parse pager command.")?;
 
         Ok(match pager_cmd.split_first() {
             Some((pager_path, args)) => {

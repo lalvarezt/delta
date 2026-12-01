@@ -24,11 +24,18 @@ pub struct DeltaEnv {
     pub git_prefix: Option<String>,
     pub hostname: Option<String>,
     pub navigate: Option<String>,
-    pub pagers: (Option<String>, Option<String>),
+    pub pager: Option<Pager>,
     pub suppress_terminal_color_query: bool,
     /// The terminal's background, `dark` or `light`, as told by a process that could ask the
     /// terminal when this one cannot.
     pub terminal_color_mode: Option<String>,
+}
+
+#[derive(Clone)]
+pub struct Pager {
+    pub command: String,
+    // The generic PAGER may have been set for use without ANSI colors.
+    pub replace_less_arguments: bool,
 }
 
 impl DeltaEnv {
@@ -47,7 +54,13 @@ impl DeltaEnv {
         let terminal_color_mode = env::var(DELTA_TERMINAL_COLOR_MODE).ok();
 
         let current_dir = env::current_dir().ok();
-        let pagers = (env::var(DELTA_PAGER).ok(), pager_from_bat_pager_or_pager());
+        let pager = env::var(DELTA_PAGER)
+            .ok()
+            .map(|command| Pager {
+                command,
+                replace_less_arguments: false,
+            })
+            .or_else(pager_from_bat_pager_or_pager);
 
         Self {
             bat_theme,
@@ -60,7 +73,7 @@ impl DeltaEnv {
             git_prefix,
             hostname,
             navigate,
-            pagers,
+            pager,
             suppress_terminal_color_query: false,
             terminal_color_mode,
         }
@@ -72,14 +85,21 @@ impl DeltaEnv {
 /// `bat::config::get_pager_executable` validates the command and substitutes `less` for pagers
 /// such as `more` and `most` that do not support colors, but it returns the executable only. So
 /// we return the full command from the environment unless bat substituted the executable.
-fn pager_from_bat_pager_or_pager() -> Option<String> {
+fn pager_from_bat_pager_or_pager() -> Option<Pager> {
     let executable = bat::config::get_pager_executable(None)?;
-    match env::var("BAT_PAGER").or_else(|_| env::var("PAGER")) {
-        Ok(command) if shell_words::split(&command).ok()?.first() == Some(&executable) => {
-            Some(command)
-        }
-        _ => Some(executable),
-    }
+    let (configured, replace_less_arguments) = match (env::var("BAT_PAGER"), env::var("PAGER")) {
+        (Ok(command), _) => (Some(command), false),
+        (_, Ok(command)) => (Some(command), true),
+        _ => (None, false),
+    };
+    let command = match configured {
+        Some(command) if shell_words::split(&command).ok()?.first() == Some(&executable) => command,
+        _ => executable,
+    };
+    Some(Pager {
+        command,
+        replace_less_arguments,
+    })
 }
 
 fn hostname() -> Option<String> {
@@ -88,7 +108,7 @@ fn hostname() -> Option<String> {
 
 #[cfg(test)]
 pub mod tests {
-    use super::DeltaEnv;
+    use super::{pager_from_bat_pager_or_pager, DeltaEnv};
     use lazy_static::lazy_static;
     use std::env;
     use std::sync::{Arc, Mutex};
@@ -112,29 +132,21 @@ pub mod tests {
     fn test_env_parsing_with_pager_set_to_bat() {
         let _guard = ENV_ACCESS.lock().unwrap();
         env::set_var("PAGER", "bat");
-        let env = DeltaEnv::init();
-        assert_eq!(
-            env.pagers.1,
-            Some("bat".into()),
-            "Expected env.pagers.1 == Some(bat) but was {:?}",
-            env.pagers.1
-        );
+        assert_eq!(pager_from_bat_pager_or_pager().unwrap().command, "bat");
     }
 
     #[test]
     fn test_env_parsing_with_pager_set_to_more() {
         let _guard = ENV_ACCESS.lock().unwrap();
         env::set_var("PAGER", "more");
-        let env = DeltaEnv::init();
-        assert_eq!(env.pagers.1, Some("less".into()));
+        assert_eq!(pager_from_bat_pager_or_pager().unwrap().command, "less");
     }
 
     #[test]
     fn test_env_parsing_with_pager_set_to_most() {
         let _guard = ENV_ACCESS.lock().unwrap();
         env::set_var("PAGER", "most");
-        let env = DeltaEnv::init();
-        assert_eq!(env.pagers.1, Some("less".into()));
+        assert_eq!(pager_from_bat_pager_or_pager().unwrap().command, "less");
     }
 
     #[test]
@@ -142,7 +154,24 @@ pub mod tests {
         let _guard = ENV_ACCESS.lock().unwrap();
         let pager = r#"/bin/sh -c "head -10000 | cat""#;
         env::set_var("PAGER", pager);
-        let env = DeltaEnv::init();
-        assert_eq!(env.pagers.1, Some(pager.into()));
+        let configured = pager_from_bat_pager_or_pager().unwrap();
+        assert_eq!(configured.command, pager);
+        assert!(configured.replace_less_arguments);
+    }
+
+    #[test]
+    fn test_env_parsing_with_bat_pager_with_arguments() {
+        let _guard = ENV_ACCESS.lock().unwrap();
+        let previous = env::var_os("BAT_PAGER");
+        let pager = "less -R -S";
+        env::set_var("BAT_PAGER", pager);
+        let configured = pager_from_bat_pager_or_pager();
+        match previous {
+            Some(command) => env::set_var("BAT_PAGER", command),
+            None => env::remove_var("BAT_PAGER"),
+        }
+        let configured = configured.unwrap();
+        assert_eq!(configured.command, pager);
+        assert!(!configured.replace_less_arguments);
     }
 }
