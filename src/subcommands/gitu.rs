@@ -152,10 +152,7 @@ fn tell_gitu_about_delta(config: &mut Config, opt: &crate::cli::Opt) {
     let renderer = &mut config.general.diff_renderer;
     renderer.color_mode = Some(color_mode(opt));
     renderer.enabled_features = EnabledFeatures::new(|dir| {
-        let env = crate::env::DeltaEnv {
-            current_dir: Some(dir.to_path_buf()),
-            ..crate::env::DeltaEnv::init()
-        };
+        let env = options_env(dir, None);
         enabled_features(&env, GitConfig::try_create(&env))
     });
     renderer.git_config = RendererGitConfig::new(|dir| crate::git_config::open(Some(dir)).1);
@@ -181,11 +178,7 @@ fn tell_gitu_about_delta(config: &mut Config, opt: &crate::cli::Opt) {
 /// Whether delta draws side by side in `env`, whose `COLUMNS` is the width it draws at: a
 /// minimum width such as `side-by-side = 120` must be met.
 fn draws_side_by_side(env: &crate::env::DeltaEnv, git_config: Option<GitConfig>) -> bool {
-    // gitu has the terminal, so delta must not ask it its background.
-    let args = ["delta", "--detect-dark-light=never"];
-    crate::cli::Opt::from_iter_and_git_config(env, args, git_config)
-        .computed
-        .side_by_side
+    delta_options(env, git_config).computed.side_by_side
 }
 
 /// delta's environment in `dir`, with `features` in force as `DELTA_FEATURES` gives them.
@@ -196,6 +189,8 @@ fn options_env(dir: &std::path::Path, features: Option<&str>) -> crate::env::Del
         // gitu sets DELTA_FEATURES for the deltas it runs only when it turns features on
         // or off; otherwise they take it from the environment, as this does.
         features: features.map(String::from).or(env.features),
+        // gitu owns the terminal. Use the background it recorded before taking over.
+        suppress_terminal_color_query: true,
         ..env
     }
 }
@@ -212,9 +207,7 @@ fn enabled_features(env: &crate::env::DeltaEnv, git_config: Option<GitConfig>) -
         columns: Some(u32::MAX.to_string()),
         ..env.clone()
     };
-    // gitu has the terminal, so delta must not ask it its background.
-    let args = ["delta", "--detect-dark-light=never"];
-    let opt = crate::cli::Opt::from_iter_and_git_config(&env, args, git_config);
+    let opt = delta_options(&env, git_config);
     // What a builtin feature brings in as a default, such as side-by-side's line numbers, is not
     // enabled by the user's config.
     opt.features
@@ -235,9 +228,7 @@ fn option_values(
     git_config: Option<GitConfig>,
     names: &[&str],
 ) -> Vec<Option<String>> {
-    // gitu has the terminal, so delta must not ask it its background.
-    let args = ["delta", "--detect-dark-light=never"];
-    let mut opt = crate::cli::Opt::from_iter_and_git_config(env, args, git_config);
+    let mut opt = delta_options(env, git_config);
     let mut git_config = opt.git_config.take();
     let builtin_features = crate::features::make_builtin_features();
     names
@@ -264,9 +255,7 @@ fn option_lists(
     git_config: Option<GitConfig>,
     names: &[&str],
 ) -> Vec<Vec<String>> {
-    // gitu has the terminal, so delta must not ask it its background.
-    let args = ["delta", "--detect-dark-light=never"];
-    let mut opt = crate::cli::Opt::from_iter_and_git_config(env, args, git_config);
+    let mut opt = delta_options(env, git_config);
     let Some(git_config) = opt.git_config.take() else {
         return vec![vec![]; names.len()];
     };
@@ -298,8 +287,7 @@ fn option_lists(
         .collect()
 }
 
-/// delta's options as `git_config` and the terminal settle them. They are settled
-/// before gitu takes over the terminal, so the terminal can still be asked.
+/// delta's options as `git_config` and the renderer's environment settle them.
 fn delta_options(env: &crate::env::DeltaEnv, git_config: Option<GitConfig>) -> crate::cli::Opt {
     crate::cli::Opt::from_iter_and_git_config(env, ["delta"], git_config)
 }
@@ -454,16 +442,30 @@ mod tests {
         ];
         for (git_config, features, columns, expected) in cases {
             assert_eq!(
-                side_by_side_with(git_config, features, columns),
+                side_by_side_with(git_config, features, columns, None),
                 expected,
                 "{git_config:?} {features:?} {columns}"
             );
         }
     }
 
+    #[test]
+    fn test_gitu_layout_uses_inherited_terminal_color_mode() {
+        let config = "[delta]\n    light-features = side-by-side\n";
+        assert!(side_by_side_with(config, None, 80, Some("light")));
+        assert!(!side_by_side_with(config, None, 80, Some("dark")));
+        let config = format!("{}    dark = true\n", config);
+        assert!(!side_by_side_with(&config, None, 80, Some("light")));
+    }
+
     /// Whether gitu is told delta draws side by side with `git_config` and `features` in force as
     /// `DELTA_FEATURES` gives them, at a width of `columns`.
-    fn side_by_side_with(git_config: &str, features: Option<&str>, columns: usize) -> bool {
+    fn side_by_side_with(
+        git_config: &str,
+        features: Option<&str>,
+        columns: usize,
+        terminal_color_mode: Option<&str>,
+    ) -> bool {
         let path = std::env::temp_dir().join(format!(
             "delta-gitu-test-side-by-side-{}-{:?}.gitconfig",
             std::process::id(),
@@ -472,6 +474,8 @@ mod tests {
         let env = crate::env::DeltaEnv {
             features: features.map(String::from),
             columns: Some(columns.to_string()),
+            suppress_terminal_color_query: true,
+            terminal_color_mode: terminal_color_mode.map(String::from),
             ..crate::env::DeltaEnv::default()
         };
         let git_config = crate::tests::integration_test_utils::make_git_config(

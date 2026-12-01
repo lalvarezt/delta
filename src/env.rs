@@ -25,6 +25,7 @@ pub struct DeltaEnv {
     pub hostname: Option<String>,
     pub navigate: Option<String>,
     pub pagers: (Option<String>, Option<String>),
+    pub suppress_terminal_color_query: bool,
     /// The terminal's background, `dark` or `light`, as told by a process that could ask the
     /// terminal when this one cannot.
     pub terminal_color_mode: Option<String>,
@@ -60,6 +61,7 @@ impl DeltaEnv {
             hostname,
             navigate,
             pagers,
+            suppress_terminal_color_query: false,
             terminal_color_mode,
         }
     }

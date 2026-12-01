@@ -29,14 +29,18 @@ use crate::tests::TESTING;
 /// `dark-features` or `light-features` are added, so that those cannot change the mode that
 /// selects them.
 pub fn set_color_mode(opt: &mut cli::Opt) {
-    let terminal_color_mode = if !opt.light && !opt.dark && should_detect_color_mode(opt) {
+    let query_terminal = !opt.light
+        && !opt.dark
+        && !opt.env.suppress_terminal_color_query
+        && should_detect_color_mode(opt);
+    let terminal_color_mode = if query_terminal {
         detect_color_mode()
     } else {
         None
     };
     opt.computed.color_mode = get_color_mode_and_syntax_theme_name(
         opt.syntax_theme.as_ref(),
-        get_color_mode(opt, terminal_color_mode),
+        get_color_mode(opt, terminal_color_mode, query_terminal),
     )
     .0;
     opt.computed.terminal_color_mode = terminal_color_mode;
@@ -102,16 +106,19 @@ fn get_color_mode_and_syntax_theme_name(
 }
 
 /// `terminal_color_mode` is what the terminal said, if it was asked.
-fn get_color_mode(opt: &cli::Opt, terminal_color_mode: Option<ColorMode>) -> Option<ColorMode> {
+fn get_color_mode(
+    opt: &cli::Opt,
+    terminal_color_mode: Option<ColorMode>,
+    query_terminal: bool,
+) -> Option<ColorMode> {
     if opt.light {
         Some(Light)
     } else if opt.dark {
         Some(Dark)
-    } else if should_detect_color_mode(opt) {
+    } else if query_terminal {
         terminal_color_mode
     } else if opt.detect_dark_light == DetectDarkLight::Auto {
-        // Output that is not the terminal, as under `delta tui`, which asks the
-        // terminal before it takes it over and says what it found.
+        // A piped renderer or a TUI callback can use the host's recorded background.
         match opt.env.terminal_color_mode.as_deref() {
             Some("dark") => Some(Dark),
             Some("light") => Some(Light),
