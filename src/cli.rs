@@ -30,11 +30,11 @@ const TERM_FALLBACK_WIDTH: usize = 79;
 #[cfg_attr(
     feature = "gitu",
     command(about = "A viewer for git and diff output. \
-                     `delta tui` runs it as an interactive git client and pager: see `delta tui --help`.")
+                     `delta tui` (experimental) runs it in interactive mode.")
 )]
 #[cfg_attr(
     not(feature = "gitu"),
-    command(about = "A viewer for git and diff output")
+    command(about = "A viewer for git and diff output.")
 )]
 #[command(
     name = "delta",
@@ -45,9 +45,15 @@ const TERM_FALLBACK_WIDTH: usize = 79;
     max_term_width = usize::MAX,
 )]
 pub struct Opt {
-    #[arg(long = "lazygit-compat")]
-    /// Apply the personal lazygit statistics, tab markers, and graph colors to stdin.
-    pub lazygit_compat: bool,
+    #[cfg(feature = "gitu")]
+    #[arg(long = "agent-instructions", hide = true)]
+    /// Print instructions for AI agents on using delta.
+    ///
+    /// They are a skill: markdown with YAML front matter, which can be saved as a SKILL.md. For
+    /// now they cover reviewing code with a person in delta tui. Same as
+    /// `delta tui --agent-instructions`, which is experimental: it is refused unless git config's
+    /// `[delta]` section has `experimental = true`, and is not listed.
+    pub agent_instructions: bool,
 
     #[arg(long = "blame-code-style", value_name = "STYLE")]
     /// Style string for the code section of a git blame line.
@@ -309,6 +315,8 @@ pub struct Opt {
     /// Style string for the file section.
     ///
     /// See STYLES section. The style 'omit' can be used to remove the file section from the output.
+    /// The special attribute 'diffstat' makes delta tui head each file with its `git diff --stat`
+    /// row; delta itself ignores it.
     pub file_style: String,
 
     #[arg(long = "file-transformation", value_name = "SED_CMD")]
@@ -528,6 +536,10 @@ pub struct Opt {
     ///
     /// For more control, see the style options and --syntax-theme.
     pub light: bool,
+
+    #[arg(long = "lazygit-compat")]
+    /// Apply the personal lazygit statistics, tab markers, and graph colors to stdin.
+    pub lazygit_compat: bool,
 
     #[arg(long = "line-buffer-size", default_value = "32", value_name = "N")]
     /// Size of internal line buffer.
@@ -987,18 +999,8 @@ pub struct Opt {
 
     #[cfg(feature = "gitu")]
     #[arg(long = "tui", alias = "gitu", hide = true)]
-    /// What `delta tui` was in delta 0.22.0, which runs the TUI as `delta tui` does, as delta's
-    /// first argument. It is not listed, so that `delta tui` is the way the help gives.
+    /// --tui and --gitu are aliases for `delta tui`. They are not listed in help output.
     pub tui: bool,
-
-    #[cfg(feature = "gitu")]
-    #[arg(long = "agent-instructions")]
-    /// Print instructions for AI agents on using delta.
-    ///
-    /// They are a skill: markdown with YAML front matter, which can be saved as a SKILL.md. For
-    /// now they cover reviewing code with a person in delta tui. Same as
-    /// `delta tui --agent-instructions`.
-    pub agent_instructions: bool,
 
     #[arg(
         long = "whitespace-error-style",
@@ -1577,11 +1579,13 @@ mod tests {
         assert!(!help.contains("--gitu"), "{}", help);
     }
 
+    /// `--agent-instructions` is for an experimental feature of the TUI, which refuses it unless
+    /// git config's `[delta]` section has `experimental = true`, so the help doesn't list it.
     #[cfg(feature = "gitu")]
     #[test]
-    fn help_lists_agent_instructions() {
+    fn help_does_not_list_agent_instructions() {
         let help = Opt::command().render_help().to_string();
-        assert!(help.contains("--agent-instructions"), "{}", help);
+        assert!(!help.contains("--agent-instructions"), "{}", help);
     }
 
     #[cfg(not(feature = "gitu"))]

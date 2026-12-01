@@ -28,6 +28,10 @@ pub type LineSections<'a, S> = Vec<(S, &'a str)>;
 pub struct Painter<'p> {
     pub minus_lines: Vec<(String, State)>,
     pub plus_lines: Vec<(String, State)>,
+    // A "\ No newline at end of file" line that followed `minus_lines`. It is emitted after
+    // `minus_lines` are painted, so that they are painted together with the plus lines that
+    // follow it.
+    pub minus_no_newline_marker: Option<String>,
     pub writer: &'p mut dyn Write,
     pub syntax: &'p SyntaxReference,
     pub highlighter: Option<CachedHighlighter<'p>>,
@@ -45,6 +49,8 @@ pub struct Painter<'p> {
     pub diff_line_metadata: Option<DiffLineMetadata>,
     pub merge_conflict_lines: merge_conflict::MergeConflictLines,
     pub merge_conflict_commit_names: merge_conflict::MergeConflictCommitNames,
+    // The OSC 1717 records of the lines in `merge_conflict_lines`, when emitted.
+    pub merge_conflict_records: merge_conflict::MergeConflictRecords,
 }
 
 // How the background of a line is filled up to the end
@@ -103,6 +109,7 @@ impl<'p> Painter<'p> {
         Self {
             minus_lines: Vec::new(),
             plus_lines: Vec::new(),
+            minus_no_newline_marker: None,
             output_buffer: String::new(),
             syntax: default_syntax,
             highlighter: None,
@@ -113,6 +120,7 @@ impl<'p> Painter<'p> {
             diff_line_metadata: DiffLineMetadata::from_env(),
             merge_conflict_lines: merge_conflict::MergeConflictLines::new(),
             merge_conflict_commit_names: merge_conflict::MergeConflictCommitNames::new(),
+            merge_conflict_records: merge_conflict::MergeConflictRecords::new(),
         }
     }
 
@@ -183,6 +191,7 @@ impl<'p> Painter<'p> {
             &mut self.highlighter,
             &mut self.output_buffer,
             self.side_by_side,
+            self.minus_no_newline_marker.take().as_deref(),
             self.config,
         );
         self.minus_lines.clear();
@@ -212,6 +221,7 @@ impl<'p> Painter<'p> {
                 self.config,
                 &mut self.line_numbers_data.as_mut(),
                 &mut self.diff_line_metadata.as_mut(),
+                &lines[0].1,
                 painted_prefix(state, self.config),
                 BgShouldFill::With(BgFillMethod::Spaces),
             );
@@ -644,6 +654,7 @@ fn unified_line_numbers_data<'a, 'p>(
     line_numbers_data.as_mut().filter(|_| config.line_numbers)
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn paint_minus_and_plus_lines(
     lines: MinusPlus<&Vec<(String, State)>>,
     line_numbers_data: &mut Option<LineNumbersData>,
@@ -651,6 +662,7 @@ pub fn paint_minus_and_plus_lines(
     highlighter: &mut Option<CachedHighlighter>,
     output_buffer: &mut String,
     side_by_side: bool,
+    minus_no_newline_marker: Option<&str>,
     config: &config::Config,
 ) {
     let syntax_style_sections = MinusPlus::new(
@@ -694,7 +706,10 @@ pub fn paint_minus_and_plus_lines(
             diff_line_metadata,
             output_buffer,
             config,
-        )
+        );
+        if let Some(marker) = minus_no_newline_marker {
+            output_buffer.push_str(marker);
+        }
     } else {
         // Unified diff mode:
         if !lines[Minus].is_empty() {
@@ -710,6 +725,9 @@ pub fn paint_minus_and_plus_lines(
                 Some(config.minus_empty_line_marker_style),
                 BgShouldFill::default(),
             );
+        }
+        if let Some(marker) = minus_no_newline_marker {
+            output_buffer.push_str(marker);
         }
         if !lines[Plus].is_empty() {
             Painter::paint_lines(

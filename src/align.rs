@@ -18,9 +18,9 @@ use Operation::*;
 /// Needleman-Wunsch / Wagner-Fischer table for computation of edit distance and associated
 /// alignment.
 #[derive(Debug)]
-pub struct Alignment<'a> {
-    pub x: Vec<&'a str>,
-    pub y: Vec<&'a str>,
+struct Alignment<'a> {
+    x: &'a [&'a str],
+    y: &'a [&'a str],
     table: Vec<Operation>,
     cost: usize,
     dim: [usize; 2],
@@ -28,7 +28,7 @@ pub struct Alignment<'a> {
 
 impl<'a> Alignment<'a> {
     /// Fill table for Levenshtein distance / alignment computation
-    pub fn new(x: Vec<&'a str>, y: Vec<&'a str>) -> Self {
+    fn new(x: &'a [&'a str], y: &'a [&'a str]) -> Self {
         // TODO: Something downstream of the alignment algorithm requires that the first token in
         // both x and y is "", so this is explicitly inserted in `tokenize()`.
         let dim = [y.len() + 1, x.len() + 1];
@@ -112,7 +112,7 @@ impl<'a> Alignment<'a> {
     }
 
     /// Read edit operations from the table.
-    pub fn operations(&self) -> Vec<Operation> {
+    fn operations(&self) -> Vec<Operation> {
         let mut ops = VecDeque::with_capacity(max(self.x.len(), self.y.len()));
         let (mut i, mut j) = (self.x.len(), self.y.len());
         loop {
@@ -137,7 +137,7 @@ impl<'a> Alignment<'a> {
         Vec::from(ops)
     }
 
-    pub fn coalesced_operations(&self) -> Vec<(Operation, usize)> {
+    fn coalesced_operations(&self) -> Vec<(Operation, usize)> {
         run_length_encode(self.operations())
     }
 
@@ -145,6 +145,63 @@ impl<'a> Alignment<'a> {
     fn index(&self, i: usize, j: usize) -> usize {
         j * self.dim[1] + i
     }
+}
+
+/// The largest alignment table that is built in full. It is the size for two lines of the
+/// default `--max-line-length`, 3000 characters, at one token per character, with some margin, so
+/// that with default settings every pair of lines is aligned exactly.
+pub const MAX_TABLE_CELLS: usize = 3100 * 3100;
+
+/// The edit operations aligning `x` with `y`, coalesced, from a table of at most `max_cells`
+/// cells. The table's size is the product of the lengths of `x` and `y`, so long lines are not
+/// aligned in full.
+pub fn coalesced_operations(x: &[&str], y: &[&str], max_cells: usize) -> Vec<(Operation, usize)> {
+    if table_fits(x.len(), y.len(), max_cells) {
+        Alignment::new(x, y).coalesced_operations()
+    } else {
+        coalesced_operations_between_common_ends(x, y, max_cells)
+    }
+}
+
+/// The edit operations aligning `x` with `y`, coalesced, from aligning only the tokens between
+/// those the two have in common at the start and end. If those are still too many for a table of
+/// `max_cells` cells, they are all marked as changed, as diff-highlight does.
+fn coalesced_operations_between_common_ends(
+    x: &[&str],
+    y: &[&str],
+    max_cells: usize,
+) -> Vec<(Operation, usize)> {
+    let prefix = x.iter().zip(y).take_while(|(a, b)| a == b).count();
+    let suffix = x[prefix..]
+        .iter()
+        .rev()
+        .zip(y[prefix..].iter().rev())
+        .take_while(|(a, b)| a == b)
+        .count();
+    let x_middle = &x[prefix..x.len() - suffix];
+    let y_middle = &y[prefix..y.len() - suffix];
+    let mut operations = vec![NoOp; prefix];
+    if table_fits(x_middle.len() + 1, y_middle.len() + 1, max_cells) {
+        // As with whole lines, traceback needs a matching empty token at the start.
+        let x_middle = [&[""], x_middle].concat();
+        let y_middle = [&[""], y_middle].concat();
+        operations.extend(
+            Alignment::new(&x_middle, &y_middle)
+                .operations()
+                .into_iter()
+                .skip(1),
+        );
+    } else {
+        operations.extend(std::iter::repeat_n(Deletion, x_middle.len()));
+        operations.extend(std::iter::repeat_n(Insertion, y_middle.len()));
+    }
+    operations.extend(std::iter::repeat_n(NoOp, suffix));
+    run_length_encode(operations)
+}
+
+/// Whether the alignment table for the two token counts has at most `max_cells` cells.
+fn table_fits(x_len: usize, y_len: usize, max_cells: usize) -> bool {
+    (x_len + 1).saturating_mul(y_len + 1) <= max_cells
 }
 
 fn run_length_encode<T>(sequence: Vec<T>) -> Vec<(T, usize)>
@@ -257,7 +314,7 @@ mod tests {
         }
         for x in &inputs {
             for y in &inputs {
-                let alignment = Alignment::new(x.clone(), y.clone());
+                let alignment = Alignment::new(x, y);
                 assert_eq!(
                     (alignment.cost, alignment.operations()),
                     reference(x, y),
@@ -265,6 +322,36 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn test_coalesced_operations_within_budget_are_the_exact_alignment() {
+        let x = ["", "a", "p", "q", "r", "z"];
+        let y = ["", "a", "s", "q", "t", "z"];
+        assert_eq!(
+            coalesced_operations(&x, &y, 7 * 7),
+            Alignment::new(&x, &y).coalesced_operations()
+        );
+    }
+
+    #[test]
+    fn test_coalesced_operations_over_budget_align_what_differs_exactly() {
+        let x = ["", "a", "b", "c", "d", "e", "f", "g"];
+        let y = ["", "a", "b", "c", "X", "e", "f", "g"];
+        assert_eq!(
+            coalesced_operations(&x, &y, 3 * 3),
+            Alignment::new(&x, &y).coalesced_operations()
+        );
+    }
+
+    #[test]
+    fn test_coalesced_operations_over_budget_mark_what_differs_as_one_change() {
+        let x = ["", "a", "p", "q", "r", "z"];
+        let y = ["", "a", "s", "q", "t", "z"];
+        assert_eq!(
+            coalesced_operations(&x, &y, 3 * 3),
+            vec![(NoOp, 2), (Deletion, 3), (Insertion, 3), (NoOp, 1)]
+        );
     }
 
     #[test]
@@ -457,7 +544,7 @@ mod tests {
             x.graphemes(true).collect::<Vec<&str>>(),
             y.graphemes(true).collect::<Vec<&str>>(),
         );
-        Alignment::new(x, y).distance_parts()
+        Alignment::new(&x, &y).distance_parts()
     }
 
     fn string_levenshtein_distance(x: &str, y: &str) -> usize {
@@ -465,7 +552,7 @@ mod tests {
             x.graphemes(true).collect::<Vec<&str>>(),
             y.graphemes(true).collect::<Vec<&str>>(),
         );
-        Alignment::new(x, y).levenshtein_distance()
+        Alignment::new(&x, &y).levenshtein_distance()
     }
 
     fn operations<'a>(x: &'a str, y: &'a str) -> Vec<Operation> {
@@ -473,7 +560,7 @@ mod tests {
             x.graphemes(true).collect::<Vec<&str>>(),
             y.graphemes(true).collect::<Vec<&str>>(),
         );
-        Alignment::new(x, y).operations()
+        Alignment::new(&x, &y).operations()
     }
 
     impl<'a> Alignment<'a> {

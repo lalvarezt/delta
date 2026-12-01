@@ -100,10 +100,13 @@ powerful way to use delta:
 
 ```gitconfig
 [pager]
-    diff = delta --tui
-    show = delta --tui
-    log = delta --tui
+    diff = delta tui
+    show = delta tui
+    log = delta tui
 ```
+
+The TUI is experimental: unlike delta itself, the TUI will for the time being make breaking changes
+to its UI, CLI, and config as it evolves.
 
 See [below](#tui-mode) for videos.
 
@@ -112,9 +115,9 @@ See [below](#tui-mode) for videos.
 
 ```gitconfig
 [pager]
-    diff = delta --tui
-    show = delta --tui
-    log = delta --tui
+    diff = delta tui
+    show = delta tui
+    log = delta tui
 
 # Everything below is optional: suggestions to show what is available.
 
@@ -165,7 +168,7 @@ Delta has many features and is very customizable; please see `delta -h` (short h
 
 ## Features
 
-- Interactive TUI (`--tui`)
+- Interactive TUI (`delta tui`)
 - Language syntax highlighting
 - Word-level diff highlighting
 - Side-by-side view with line-wrapping
@@ -322,10 +325,13 @@ Side-by-side view wraps long lines automatically:
 
 [[User manual](https://dandavison.github.io/delta/tui.html)]
 
-`delta --tui` is an interactive git client and pager that renders with delta: navigate, fold, stage
-and discard in delta's output. It is based on [gitu](https://github.com/altsem/gitu) by altsem, a
-git client inspired by Magit, and is embedded via a [fork](https://github.com/dandavison/gitu).
+`delta tui` is an interactive git client and pager that renders with delta: navigate, fold, stage
+and discard in delta's output. Its codebase started as a fork of
+[gitu](https://github.com/altsem/gitu) by altsem, the UI of which was inspired by
+[Magit](https://magit.vc/).
 
+The TUI is experimental: unlike delta itself, the TUI will for the time being make breaking changes
+to its UI, CLI, and config as it evolves.
 
 ### git diff
 Folding files, side-by-side, color themes, line numbers.
